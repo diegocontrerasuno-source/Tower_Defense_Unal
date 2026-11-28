@@ -5,12 +5,15 @@
 package Paquete;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.Image;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 
 /**
  *
@@ -19,6 +22,7 @@ import javax.swing.ImageIcon;
 public class VentanaPrincipal extends javax.swing.JFrame {
     //Atributos
     private static int numeroLineas;
+    private int[] progresoEdificio = new int[10];
     private List<JLabel> enemigos = new CopyOnWriteArrayList<>();
     
     //El resto
@@ -97,7 +101,45 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                }
            }
     }
-    
+    public void cargarBotones(int numeroBotones, int indice,String[] textos) {
+        PanelDentroScroll.removeAll();
+        PanelDentroScroll.setLayout(new GridLayout(0,1,5,5));
+        PanelScroll.getVerticalScrollBar().setUnitIncrement(16);
+        
+        for (int i = 1; i <= numeroBotones; i++) {
+            JButton boton = new JButton("Opción " + i);
+            boton.setPreferredSize(new java.awt.Dimension(0, 50));
+            boton.setText(textos[i-1]);
+            final int numeroBoton = i; 
+            boton.addActionListener(e -> {
+                System.out.println("boton: " + numeroBoton);
+            });
+            PanelDentroScroll.add(boton);
+        }
+        PanelDentroScroll.revalidate();
+        PanelDentroScroll.repaint();
+    }
+    public void decidirQueHaceBoton(int indice) {
+        switch(progresoEdificio[indice]) {
+            case 0:
+                String[] textos = {"Facultad de Ingenieria","Facultad de Medicina","Facultad de Ciencias","Facultad de Humanas","Facultad de Artes"};
+                cargarBotones(5,indice,textos);
+                cambiarLabelSprite("/Sprites/Edificios/Default/LoteObra.png");
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            default:
+                break;
+        }
+    }
+    public void cambiarLabelSprite(String url) {
+        LabelSprite.setIcon(new ImageIcon(getClass().getResource(url)));
+        LabelSprite.setPreferredSize(new Dimension(0,0));
+        LabelSprite.revalidate();
+        LabelSprite.repaint();
+    }        
     public int getXLineas() {
         return SlotLinea1.getWidth();
     }
@@ -123,28 +165,26 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotLinea4 = new javax.swing.JPanel();
         SlotLinea5 = new javax.swing.JPanel();
         PanelSuperior = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jPanel2 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        PanelScroll = new javax.swing.JScrollPane();
+        PanelDentroScroll = new javax.swing.JPanel();
         BotonCerrar = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
+        LabelSprite = new javax.swing.JLabel();
         LineaInterior1 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        BotonInterior1 = new javax.swing.JButton();
+        BotonInterior2 = new javax.swing.JButton();
         LineaInterior2 = new javax.swing.JPanel();
+        BotonInterior3 = new javax.swing.JButton();
+        BotonInterior4 = new javax.swing.JButton();
         LineaInterior3 = new javax.swing.JPanel();
+        BotonInterior5 = new javax.swing.JButton();
+        BotonInterior6 = new javax.swing.JButton();
         LineaInterior4 = new javax.swing.JPanel();
+        BotonInterior7 = new javax.swing.JButton();
+        BotonInterior8 = new javax.swing.JButton();
         LineaInterior5 = new javax.swing.JPanel();
+        BotonInterior9 = new javax.swing.JButton();
+        BotonInterior10 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("UNAL-TD");
@@ -244,63 +284,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelSuperior.setPreferredSize(new java.awt.Dimension(0, 0));
         PanelSuperior.setLayout(new java.awt.GridBagLayout());
 
-        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
-        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelScroll.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        PanelScroll.setPreferredSize(new java.awt.Dimension(0, 0));
 
-        jPanel2.setLayout(new java.awt.GridLayout(2, 0));
-
-        jPanel3.setPreferredSize(new java.awt.Dimension(1000, 91));
-        jPanel3.setLayout(new java.awt.GridLayout(0, 9));
-
-        jLabel1.setBackground(new java.awt.Color(255, 51, 51));
-        jLabel1.setText("jLabel1");
-        jLabel1.setOpaque(true);
-        jPanel3.add(jLabel1);
-
-        jLabel2.setBackground(new java.awt.Color(102, 102, 255));
-        jLabel2.setText("jLabel1");
-        jLabel2.setOpaque(true);
-        jPanel3.add(jLabel2);
-
-        jLabel3.setBackground(new java.awt.Color(51, 255, 51));
-        jLabel3.setText("jLabel1");
-        jLabel3.setOpaque(true);
-        jPanel3.add(jLabel3);
-
-        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("jLabel1");
-        jLabel4.setOpaque(true);
-        jPanel3.add(jLabel4);
-
-        jLabel5.setBackground(new java.awt.Color(255, 0, 255));
-        jLabel5.setText("jLabel1");
-        jLabel5.setOpaque(true);
-        jPanel3.add(jLabel5);
-
-        jLabel6.setBackground(new java.awt.Color(255, 51, 51));
-        jLabel6.setText("jLabel1");
-        jLabel6.setOpaque(true);
-        jPanel3.add(jLabel6);
-
-        jLabel7.setBackground(new java.awt.Color(255, 51, 51));
-        jLabel7.setText("jLabel1");
-        jLabel7.setOpaque(true);
-        jPanel3.add(jLabel7);
-
-        jLabel8.setBackground(new java.awt.Color(255, 51, 51));
-        jLabel8.setText("jLabel1");
-        jLabel8.setOpaque(true);
-        jPanel3.add(jLabel8);
-
-        jLabel9.setBackground(new java.awt.Color(255, 51, 51));
-        jLabel9.setText("jLabel1");
-        jLabel9.setOpaque(true);
-        jPanel3.add(jLabel9);
-
-        jPanel2.add(jPanel3);
-
-        jScrollPane1.setViewportView(jPanel2);
+        PanelDentroScroll.setLayout(new java.awt.GridLayout(2, 0));
+        PanelScroll.setViewportView(PanelDentroScroll);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
@@ -308,27 +296,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 0.4;
         gridBagConstraints.weighty = 0.8;
-        PanelSuperior.add(jScrollPane1, gridBagConstraints);
-
-        jPanel1.setPreferredSize(new java.awt.Dimension(0, 0));
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 166, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 246, Short.MAX_VALUE)
-        );
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 0.2;
-        PanelSuperior.add(jPanel1, gridBagConstraints);
+        PanelSuperior.add(PanelScroll, gridBagConstraints);
 
         BotonCerrar.setText("X");
         BotonCerrar.setPreferredSize(new java.awt.Dimension(0, 0));
@@ -348,6 +316,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.weightx = 0.3;
         PanelSuperior.add(jLabel10, gridBagConstraints);
 
+        LabelSprite.setToolTipText("");
+        LabelSprite.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        LabelSprite.setOpaque(true);
+        LabelSprite.setPreferredSize(new java.awt.Dimension(0, 0));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.2;
+        PanelSuperior.add(LabelSprite, gridBagConstraints);
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -358,10 +337,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.weighty = 0.4;
         PanelCentro.add(PanelSuperior, gridBagConstraints);
 
+        LineaInterior1.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior1.setPreferredSize(new java.awt.Dimension(0, 0));
         LineaInterior1.setLayout(new java.awt.GridLayout(0, 2));
-        LineaInterior1.add(jButton2);
-        LineaInterior1.add(jButton3);
+
+        BotonInterior1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior1.setBorder(null);
+        BotonInterior1.setContentAreaFilled(false);
+        BotonInterior1.setDoubleBuffered(true);
+        BotonInterior1.setFocusCycleRoot(true);
+        BotonInterior1.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior1.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteObra.png"))); // NOI18N
+        BotonInterior1.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteObra.png"))); // NOI18N
+        BotonInterior1.addActionListener(this::BotonInterior1ActionPerformed);
+        LineaInterior1.add(BotonInterior1);
+
+        BotonInterior2.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior2.addActionListener(this::BotonInterior2ActionPerformed);
+        LineaInterior1.add(BotonInterior2);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -371,7 +364,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 5, 0);
         PanelCentro.add(LineaInterior1, gridBagConstraints);
 
+        LineaInterior2.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior2.setLayout(new java.awt.GridLayout(0, 2));
+
+        BotonInterior3.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior3.addActionListener(this::BotonInterior3ActionPerformed);
+        LineaInterior2.add(BotonInterior3);
+
+        BotonInterior4.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior4.addActionListener(this::BotonInterior4ActionPerformed);
+        LineaInterior2.add(BotonInterior4);
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -379,16 +382,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
         PanelCentro.add(LineaInterior2, gridBagConstraints);
 
-        javax.swing.GroupLayout LineaInterior3Layout = new javax.swing.GroupLayout(LineaInterior3);
-        LineaInterior3.setLayout(LineaInterior3Layout);
-        LineaInterior3Layout.setHorizontalGroup(
-            LineaInterior3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        LineaInterior3Layout.setVerticalGroup(
-            LineaInterior3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
+        LineaInterior3.setBackground(new java.awt.Color(0, 204, 51));
+        LineaInterior3.setLayout(new java.awt.GridLayout(0, 2));
+
+        BotonInterior5.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior5.addActionListener(this::BotonInterior5ActionPerformed);
+        LineaInterior3.add(BotonInterior5);
+
+        BotonInterior6.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior6.addActionListener(this::BotonInterior6ActionPerformed);
+        LineaInterior3.add(BotonInterior6);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -397,16 +400,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
         PanelCentro.add(LineaInterior3, gridBagConstraints);
 
-        javax.swing.GroupLayout LineaInterior4Layout = new javax.swing.GroupLayout(LineaInterior4);
-        LineaInterior4.setLayout(LineaInterior4Layout);
-        LineaInterior4Layout.setHorizontalGroup(
-            LineaInterior4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        LineaInterior4Layout.setVerticalGroup(
-            LineaInterior4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
+        LineaInterior4.setBackground(new java.awt.Color(0, 204, 51));
+        LineaInterior4.setLayout(new java.awt.GridLayout(0, 2));
+
+        BotonInterior7.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior7.addActionListener(this::BotonInterior7ActionPerformed);
+        LineaInterior4.add(BotonInterior7);
+
+        BotonInterior8.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior8.addActionListener(this::BotonInterior8ActionPerformed);
+        LineaInterior4.add(BotonInterior8);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -415,16 +418,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
         PanelCentro.add(LineaInterior4, gridBagConstraints);
 
-        javax.swing.GroupLayout LineaInterior5Layout = new javax.swing.GroupLayout(LineaInterior5);
-        LineaInterior5.setLayout(LineaInterior5Layout);
-        LineaInterior5Layout.setHorizontalGroup(
-            LineaInterior5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        LineaInterior5Layout.setVerticalGroup(
-            LineaInterior5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
+        LineaInterior5.setBackground(new java.awt.Color(0, 204, 51));
+        LineaInterior5.setLayout(new java.awt.GridLayout(0, 2));
+
+        BotonInterior9.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior9.addActionListener(this::BotonInterior9ActionPerformed);
+        LineaInterior5.add(BotonInterior9);
+
+        BotonInterior10.setPreferredSize(new java.awt.Dimension(0, 0));
+        BotonInterior10.addActionListener(this::BotonInterior10ActionPerformed);
+        LineaInterior5.add(BotonInterior10);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -441,6 +444,46 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void BotonCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarActionPerformed
         System.exit(0);
     }//GEN-LAST:event_BotonCerrarActionPerformed
+
+    private void BotonInterior1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior1ActionPerformed
+        decidirQueHaceBoton(0);
+    }//GEN-LAST:event_BotonInterior1ActionPerformed
+
+    private void BotonInterior3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior3ActionPerformed
+
+    private void BotonInterior4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior4ActionPerformed
+
+    private void BotonInterior5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior5ActionPerformed
+
+    private void BotonInterior6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior6ActionPerformed
+
+    private void BotonInterior7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior7ActionPerformed
+
+    private void BotonInterior8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior8ActionPerformed
+
+    private void BotonInterior9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior9ActionPerformed
+
+    private void BotonInterior10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior10ActionPerformed
+
+    private void BotonInterior2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonInterior2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -469,12 +512,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BotonCerrar;
+    private javax.swing.JButton BotonInterior1;
+    private javax.swing.JButton BotonInterior10;
+    private javax.swing.JButton BotonInterior2;
+    private javax.swing.JButton BotonInterior3;
+    private javax.swing.JButton BotonInterior4;
+    private javax.swing.JButton BotonInterior5;
+    private javax.swing.JButton BotonInterior6;
+    private javax.swing.JButton BotonInterior7;
+    private javax.swing.JButton BotonInterior8;
+    private javax.swing.JButton BotonInterior9;
+    private javax.swing.JLabel LabelSprite;
     private javax.swing.JPanel LineaInterior1;
     private javax.swing.JPanel LineaInterior2;
     private javax.swing.JPanel LineaInterior3;
     private javax.swing.JPanel LineaInterior4;
     private javax.swing.JPanel LineaInterior5;
     private javax.swing.JPanel PanelCentro;
+    private javax.swing.JPanel PanelDentroScroll;
+    private javax.swing.JScrollPane PanelScroll;
     private javax.swing.JPanel PanelSuperior;
     private javax.swing.JPanel Puerta;
     private javax.swing.JPanel SlotLinea1;
@@ -482,21 +538,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel SlotLinea3;
     private javax.swing.JPanel SlotLinea4;
     private javax.swing.JPanel SlotLinea5;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

@@ -24,8 +24,8 @@ public abstract class Enemigo {
     protected VentanaPrincipal ventana;
     
     ImageIcon sprites[] = {
-    new ImageIcon("SpriteDefault1.png"), //moverse1
-    new ImageIcon("SpriteDefault2.png"), //moverse2   
+    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/SpriteDefault1.png")), //moverse1
+    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/SpriteDefault2.png")), //moverse2   
     
     };
     //constructor

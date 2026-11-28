@@ -9,5 +9,5 @@ package Paquete;
  * @author juand
  */
 public enum Facultad {
-    INGENIERIA, CIENCIAS, MEDICINA, ECONOMIA, HUMANAS, ARTES
+    INGENIERIA, CIENCIAS, MEDICINA, HUMANAS, ARTES
 }
