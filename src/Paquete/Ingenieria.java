@@ -12,8 +12,9 @@ public class Ingenieria extends Edificio{
     //Atributos
     
     //Constructor
-    public Ingenieria(int numeroSlot, Facultad facultad) {
-        super(numeroSlot, facultad);
+    public Ingenieria(int numeroSlot) {
+        super(numeroSlot, Facultad.INGENIERIA, new String[]{"sistemas y industrial","electrica y electronica","mecanica y mecatronica",
+            "civil y agricola","quimica y ambiental"});
     }
     //Metodos
     

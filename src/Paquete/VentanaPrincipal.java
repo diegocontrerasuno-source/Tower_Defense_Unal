@@ -22,6 +22,7 @@ import javax.swing.JButton;
 public class VentanaPrincipal extends javax.swing.JFrame {
     //Atributos
     private static int numeroLineas;
+    private static Nivel nivel;
     private int[] progresoEdificio = new int[10];
     private List<JLabel> enemigos = new CopyOnWriteArrayList<>();
     
@@ -31,8 +32,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     /**
      * Creates new form VentanaPrincipal
      */
-    public VentanaPrincipal(int _numeroLineas) {
+    public VentanaPrincipal(int _numeroLineas, Nivel _nivel) {
         numeroLineas = _numeroLineas;
+        nivel = _nivel;
         initComponents();
         this.setExtendedState(MAXIMIZED_BOTH);
         this.validate();
@@ -101,7 +103,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                }
            }
     }
-    public void cargarBotones(int numeroBotones, int indice,String[] textos) {
+    public void cargarBotonesEdificios(int caso, int numeroBotones, int indice,String[] textos) {
         PanelDentroScroll.removeAll();
         PanelDentroScroll.setLayout(new GridLayout(0,1,5,5));
         PanelScroll.getVerticalScrollBar().setUnitIncrement(16);
@@ -113,17 +115,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             final int numeroBoton = i; 
             boton.addActionListener(e -> {
                 System.out.println("boton: " + numeroBoton);
+                botonEdificioPresionado(caso,numeroBoton,indice);
             });
             PanelDentroScroll.add(boton);
         }
         PanelDentroScroll.revalidate();
         PanelDentroScroll.repaint();
     }
-    public void decidirQueHaceBoton(int indice) {
+    public void decidirQueHaceBotonEdificio(int indice) {
         switch(progresoEdificio[indice]) {
             case 0:
-                String[] textos = {"Facultad de Ingenieria","Facultad de Medicina","Facultad de Ciencias","Facultad de Humanas","Facultad de Artes"};
-                cargarBotones(5,indice,textos);
+                String[] textos = {
+                    "Construir Facultad de Ingenieria - "+Facultad.INGENIERIA.getPrecio(),
+                    "Construir Facultad de Medicina - "+Facultad.MEDICINA.getPrecio(),
+                    "Construir Facultad de Ciencias - "+Facultad.CIENCIAS.getPrecio(),
+                    "Construir Facultad de Humanas - "+Facultad.HUMANAS.getPrecio(),
+                    " Construir Facultad de Artes - "+Facultad.ARTES.getPrecio()};
+                cargarBotonesEdificios(0,5,indice,textos);
                 cambiarLabelSprite("/Sprites/Edificios/Default/LoteObra.png");
                 break;
             case 1:
@@ -134,12 +142,73 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 break;
         }
     }
+    public void botonEdificioPresionado(int caso, int boton,int indice) {
+        switch(caso) {
+            case 0: //Para nueva facultad
+                switch(boton) {
+                    case 1: //ingenieria
+                        if(nivel.getDinero()>=Facultad.INGENIERIA.getPrecio()) {
+                           nivel.quitarDinero(Facultad.INGENIERIA.getPrecio());
+                           nivel.crearEdificio(indice, Facultad.INGENIERIA);
+                        }
+                        break; 
+                    case 2: //medicina
+                        break;
+                    case 3: //ciencias
+                        break;
+                    case 4: //humanas
+                        break;
+                    case 5: //artes
+                        break;
+            }
+                break;
+            default:
+                break;
+        }
+    }
     public void cambiarLabelSprite(String url) {
         LabelSprite.setIcon(new ImageIcon(getClass().getResource(url)));
         LabelSprite.setPreferredSize(new Dimension(0,0));
         LabelSprite.revalidate();
         LabelSprite.repaint();
-    }        
+    }
+    public void cambiarSpriteEdificio(int indice,ImageIcon imagen) {
+        switch(indice) {
+            case 0:
+                BotonInterior1.setIcon(imagen);
+                break;
+            case 1:
+                BotonInterior2.setIcon(imagen);
+                break;
+            case 2:
+                BotonInterior3.setIcon(imagen);
+                break;
+            case 3:
+                BotonInterior4.setIcon(imagen);
+                break;
+            case 4:
+                BotonInterior5.setIcon(imagen);
+                break;
+            case 5:
+                BotonInterior6.setIcon(imagen);
+                break;
+            case 6:
+                BotonInterior7.setIcon(imagen);
+                break;
+            case 7:
+                BotonInterior8.setIcon(imagen);
+                break;
+            case 8:
+                BotonInterior9.setIcon(imagen);
+                break;
+            case 9:
+                BotonInterior10.setIcon(imagen);
+                break;
+        }
+    }
+    public void cambiarLabelDinero(int valor) {
+        LabelDinero.setText("Dinero: "+valor);
+    }
     public int getXLineas() {
         return SlotLinea1.getWidth();
     }
@@ -169,7 +238,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelDentroScroll = new javax.swing.JPanel();
         BotonCerrar = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
+        PanelLabel = new javax.swing.JPanel();
         LabelSprite = new javax.swing.JLabel();
+        PanelDatos = new javax.swing.JPanel();
+        BarraVida = new javax.swing.JProgressBar();
+        LabelDinero = new javax.swing.JLabel();
+        LabelPlaceholder = new javax.swing.JLabel();
         LineaInterior1 = new javax.swing.JPanel();
         BotonInterior1 = new javax.swing.JButton();
         BotonInterior2 = new javax.swing.JButton();
@@ -316,16 +390,42 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.weightx = 0.3;
         PanelSuperior.add(jLabel10, gridBagConstraints);
 
+        PanelLabel.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelLabel.setLayout(new java.awt.BorderLayout());
+
+        LabelSprite.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         LabelSprite.setToolTipText("");
         LabelSprite.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         LabelSprite.setOpaque(true);
-        LabelSprite.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelLabel.add(LabelSprite, java.awt.BorderLayout.CENTER);
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 0.2;
-        PanelSuperior.add(LabelSprite, gridBagConstraints);
+        PanelSuperior.add(PanelLabel, gridBagConstraints);
+
+        PanelDatos.setLayout(new java.awt.GridLayout(3, 0));
+
+        BarraVida.setToolTipText("");
+        BarraVida.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelDatos.add(BarraVida);
+
+        LabelDinero.setText("Dinero: 0");
+        LabelDinero.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelDatos.add(LabelDinero);
+
+        LabelPlaceholder.setText("jLabel3");
+        LabelPlaceholder.setPreferredSize(new java.awt.Dimension(0, 0));
+        PanelDatos.add(LabelPlaceholder);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.3;
+        PanelSuperior.add(PanelDatos, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -446,7 +546,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonCerrarActionPerformed
 
     private void BotonInterior1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior1ActionPerformed
-        decidirQueHaceBoton(0);
+        decidirQueHaceBotonEdificio(0);
     }//GEN-LAST:event_BotonInterior1ActionPerformed
 
     private void BotonInterior3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior3ActionPerformed
@@ -507,10 +607,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal(numeroLineas).setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal(numeroLineas,nivel).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JProgressBar BarraVida;
     private javax.swing.JButton BotonCerrar;
     private javax.swing.JButton BotonInterior1;
     private javax.swing.JButton BotonInterior10;
@@ -522,6 +623,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton BotonInterior7;
     private javax.swing.JButton BotonInterior8;
     private javax.swing.JButton BotonInterior9;
+    private javax.swing.JLabel LabelDinero;
+    private javax.swing.JLabel LabelPlaceholder;
     private javax.swing.JLabel LabelSprite;
     private javax.swing.JPanel LineaInterior1;
     private javax.swing.JPanel LineaInterior2;
@@ -529,7 +632,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel LineaInterior4;
     private javax.swing.JPanel LineaInterior5;
     private javax.swing.JPanel PanelCentro;
+    private javax.swing.JPanel PanelDatos;
     private javax.swing.JPanel PanelDentroScroll;
+    private javax.swing.JPanel PanelLabel;
     private javax.swing.JScrollPane PanelScroll;
     private javax.swing.JPanel PanelSuperior;
     private javax.swing.JPanel Puerta;

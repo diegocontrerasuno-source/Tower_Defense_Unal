@@ -19,8 +19,10 @@ public class Nivel {
     private int vidaPuerta;
     private int totalSpawns;
     private int numeroSpawns;
+    private int dinero;
     private Linea[] lineas;
     private ListaEnemigos[] poolEnemigos;
+    private Edificio[] edificios = new Edificio[10];
     private Random random = new Random();
     private boolean finSpawn = false;
     private boolean finNivel = false;
@@ -28,7 +30,7 @@ public class Nivel {
     
     //Constructor
     public Nivel(String nombre, int numeroLineas, int vidaPuerta, ListaEnemigos[] poolEnemigos, int totalSpawns) {
-        ventana = new VentanaPrincipal(numeroLineas);
+        ventana = new VentanaPrincipal(numeroLineas,this);
         ventana.setVisible(true);
         
         this.totalSpawns = totalSpawns;
@@ -102,7 +104,7 @@ public class Nivel {
                spawn();
             }
         };
-        contadorSpawn.schedule(spawns, 5000, 3000);
+        contadorSpawn.schedule(spawns, 10000, 3000);
         
         Timer sprites = new Timer();
         TimerTask ciclarSprites = new TimerTask() {
@@ -115,6 +117,16 @@ public class Nivel {
             
         };
         sprites.schedule(ciclarSprites, 5000, 1000);
+        
+        Timer ingresos = new Timer();
+        TimerTask darDinero = new TimerTask() {
+            @Override
+            public void run() {
+                dinero +=200;
+                ventana.cambiarLabelDinero(dinero);
+            } 
+        };
+        ingresos.schedule(darDinero, 4000, 4000);
     }
     
     private void spawn() {
@@ -124,7 +136,16 @@ public class Nivel {
         }
 
     }
-   
+    public void crearEdificio(int indice, Facultad facultad) {
+        switch(facultad) {
+            case INGENIERIA: 
+                edificios[indice] = new Ingenieria(indice);
+                ventana.cambiarSpriteEdificio(indice, edificios[indice].getSprite());
+                break;
+            default:
+                break;
+        }
+    }
     //Getters y setters
     public int getVidaPuerta() {
         return vidaPuerta;
@@ -148,6 +169,19 @@ public class Nivel {
 
     public void setNumeroLineas(int numeroLineas) {
         this.numeroLineas = numeroLineas;
+    }
+
+    public int getDinero() {
+        return dinero;
+    }
+
+    public void setDinero(int dinero) {
+        this.dinero = dinero;
+    }
+    
+    public void quitarDinero(int dinero) {
+        this.dinero = this.dinero-dinero;
+        ventana.cambiarLabelDinero(dinero);
     }
     
 }

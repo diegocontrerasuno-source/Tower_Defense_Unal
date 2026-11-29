@@ -9,5 +9,15 @@ package Paquete;
  * @author juand
  */
 public enum Facultad {
-    INGENIERIA, CIENCIAS, MEDICINA, HUMANAS, ARTES
+    INGENIERIA(1000), CIENCIAS(1000), MEDICINA(1000), HUMANAS(1000), ARTES(1000);
+    
+    private final int precio;
+    
+    private Facultad(int precio) {
+        this.precio = precio;
+    }
+    
+    public int getPrecio() {
+        return precio;
+    }
 }

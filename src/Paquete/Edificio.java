@@ -14,13 +14,30 @@ public abstract class Edificio {
     //Atributos
     private int numeroSlot;
     private Facultad facultad;
-    private int numeroEspecialidad = 0;
+    private String[] especialidades;
     ImageIcon sprite = new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefault.png"));
     
     //Constructor
-    public Edificio(int numeroSlot, Facultad facultad) {
+    public Edificio(int numeroSlot, Facultad facultad,String[] especialidades) {
         this.numeroSlot = numeroSlot;
         this.facultad = facultad;
+        this.especialidades = especialidades;
+    }
+
+    public int getNumeroSlot() {
+        return numeroSlot;
+    }
+
+    public ImageIcon getSprite() {
+        return sprite;
+    }
+
+    public String[] getEspecialidades() {
+        return especialidades;
+    }
+
+    public void setEspecialidades(String[] especialidades) {
+        this.especialidades = especialidades;
     }
     
 }
