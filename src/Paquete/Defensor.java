@@ -4,6 +4,8 @@
  */
 package Paquete;
 
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author juand
@@ -13,9 +15,15 @@ public abstract class Defensor {
     protected int vidaMax;
     protected int vida;
     protected int ataque;
-    protected int nivel = 1;
+    protected int nivelDefensa = 1;
     protected int[] slot; 
     protected Facultad facultad;
+    protected String especialidad = "no";
+    ImageIcon sprites[] = {
+    new ImageIcon(getClass().getResource("/Sprites/Defensas/Default/DefensaDefaultQuieto.png")), //Quieto
+    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/DefensaDefaultDefender1.png")), //Defender1   
+    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/DefensaDefaultDefender2.png")), //Defender2
+    };
     
     //Constructor
 
@@ -26,7 +34,13 @@ public abstract class Defensor {
         this.slot = slot;
         this.facultad = facultad;
     }
-    
+    //constructor para el aspiraten basicamente
+    public Defensor(int vidaMax, int vida, int ataque, int[] slot) {
+        this.vidaMax = vidaMax;
+        this.vida = vida;
+        this.ataque = ataque;
+        this.slot = slot;
+    }
     //Metodos
     public void defender() {
     }
@@ -58,15 +72,7 @@ public abstract class Defensor {
     public void setAtaque(int ataque) {
         this.ataque = ataque;
     }
-
-    public int getNivel() {
-        return nivel;
-    }
-
-    public void setNivel(int nivel) {
-        this.nivel = nivel;
-    }
-
+    
     public int[] getSlot() {
         return slot;
     }
@@ -81,6 +87,30 @@ public abstract class Defensor {
 
     public void setFacultad(Facultad facultad) {
         this.facultad = facultad;
+    }
+
+    public int getNivelDefensa() {
+        return nivelDefensa;
+    }
+
+    public void setNivelDefensa(int nivelDefensa) {
+        this.nivelDefensa = nivelDefensa;
+    }
+
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public void setEspecialidad(String especialidad) {
+        this.especialidad = especialidad;
+    }
+
+    public ImageIcon[] getSprites() {
+        return sprites;
+    }
+
+    public void setSprites(ImageIcon[] sprites) {
+        this.sprites = sprites;
     }
     
     

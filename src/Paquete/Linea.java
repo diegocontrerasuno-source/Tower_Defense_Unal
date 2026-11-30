@@ -21,6 +21,7 @@ public class Linea {
     private ListaEnemigos[] poolEnemigos;
     private Random random = new Random();
     private List<Enemigo> enemigos = new CopyOnWriteArrayList<>();
+    private List<Defensor> defensas = new CopyOnWriteArrayList<>();
     private VentanaPrincipal ventana;
     
     //constructor

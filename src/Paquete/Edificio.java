@@ -15,13 +15,15 @@ public abstract class Edificio {
     private int numeroSlot;
     private Facultad facultad;
     private String[] especialidades;
+    private int[] preciosEspecialidades;
     ImageIcon sprite = new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefault.png"));
     
     //Constructor
-    public Edificio(int numeroSlot, Facultad facultad,String[] especialidades) {
+    public Edificio(int numeroSlot, Facultad facultad,String[] especialidades, int[] preciosEspecialidades) {
         this.numeroSlot = numeroSlot;
         this.facultad = facultad;
         this.especialidades = especialidades;
+        this.preciosEspecialidades = preciosEspecialidades;
     }
 
     public int getNumeroSlot() {
@@ -38,6 +40,14 @@ public abstract class Edificio {
 
     public void setEspecialidades(String[] especialidades) {
         this.especialidades = especialidades;
+    }
+
+    public int[] getPreciosEspecialidades() {
+        return preciosEspecialidades;
+    }
+
+    public void setPreciosEspecialidades(int[] preciosEspecialidades) {
+        this.preciosEspecialidades = preciosEspecialidades;
     }
     
 }

@@ -19,7 +19,7 @@ public class Nivel {
     private int vidaPuerta;
     private int totalSpawns;
     private int numeroSpawns;
-    private int dinero;
+    private int dinero = 100000;
     private Linea[] lineas;
     private ListaEnemigos[] poolEnemigos;
     private Edificio[] edificios = new Edificio[10];
@@ -182,6 +182,10 @@ public class Nivel {
     public void quitarDinero(int dinero) {
         this.dinero = this.dinero-dinero;
         ventana.cambiarLabelDinero(dinero);
+    }
+
+    public Edificio getEdificio(int indice) {
+        return edificios[indice];
     }
     
 }

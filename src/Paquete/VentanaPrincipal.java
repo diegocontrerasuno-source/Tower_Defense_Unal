@@ -39,31 +39,76 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         this.setExtendedState(MAXIMIZED_BOTH);
         this.validate();
         this.setResizable(false);
+        crearSlotsDefensas();
         switch(numeroLineas) {
             case 1:
+                SlotLinea1.removeAll();
+                SlotLinea2.removeAll();
+                SlotLinea4.removeAll();
+                SlotLinea5.removeAll();
+                
                 SlotLinea1.setBackground(Color.red);
                 SlotLinea2.setBackground(Color.red);
                 SlotLinea4.setBackground(Color.red);
                 SlotLinea5.setBackground(Color.red);
+                
                 break;
             case 2:
+                SlotLinea1.removeAll();
+                SlotLinea3.removeAll();
+                SlotLinea5.removeAll();
+                
                 SlotLinea1.setBackground(Color.red);
                 SlotLinea3.setBackground(Color.red);
                 SlotLinea5.setBackground(Color.red);
                 break;
             case 3:
+                SlotLinea1.removeAll();
+                SlotLinea5.removeAll();
+                
                 SlotLinea1.setBackground(Color.red);
                 SlotLinea5.setBackground(Color.red);
                 break;
             case 4:
+                SlotLinea3.removeAll();
+                
                 SlotLinea3.setBackground(Color.red);
                 break;
             case 5:
                 break;
+            default:
+                break;
         }
         
     }
-    
+    private void crearSlotsDefensas() {
+        JPanel[] slotsLineas = {SlotLinea1,SlotLinea2,SlotLinea3,SlotLinea4,SlotLinea5};
+        int contador = 1;
+        for (JPanel p:slotsLineas) {
+            JButton d1 = new JButton();
+            d1.setBounds(0,0,123,123);
+            d1.setContentAreaFilled(false);
+            d1.setBorderPainted(false);
+            d1.setOpaque(false);
+            
+            JButton d2 = new JButton();
+            d2.setBounds(124,0,123,123);
+            d2.setContentAreaFilled(false);
+            d2.setBorderPainted(false);
+            d2.setOpaque(false);
+            
+            JButton d3 = new JButton();
+            d3.setBounds(248,0,123,123);
+            d3.setContentAreaFilled(false);
+            d3.setBorderPainted(false);
+            d3.setOpaque(false);
+            
+            p.add(d1);
+            p.add(d2);
+            p.add(d3);
+        }
+        
+    }
     public void crearEnemigo(int slot, int id) {
         JLabel e = new JLabel();
         e.setBounds(SlotLinea1.getWidth(), 0, SlotLinea1.getHeight()/2, SlotLinea1.getHeight());
@@ -122,6 +167,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelDentroScroll.revalidate();
         PanelDentroScroll.repaint();
     }
+    public void limpiarBotones() {
+        LabelSprite.setIcon(null);
+        PanelDentroScroll.removeAll();
+        PanelDentroScroll.revalidate();
+        PanelDentroScroll.repaint();
+    }
     public void decidirQueHaceBotonEdificio(int indice) {
         switch(progresoEdificio[indice]) {
             case 0:
@@ -135,7 +186,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cambiarLabelSprite("/Sprites/Edificios/Default/LoteObra.png");
                 break;
             case 1:
+                int numEspecialidades = nivel.getEdificio(indice).getEspecialidades().length;
+                String[] nombres = nivel.getEdificio(indice).getEspecialidades();
+                int[] precios = nivel.getEdificio(indice).getPreciosEspecialidades();
+                String[] textos2 = new String[numEspecialidades];
+                for (int i=0;i<numEspecialidades;i++) {
+                    textos2[i] = nombres[i]+" - "+precios[i];
+                }
+                cargarBotonesEdificios(1,numEspecialidades,indice,textos2);
+                cambiarLabelSprite(nivel.getEdificio(indice).getSprite());
                 break;
+
             case 2:
                 break;
             default:
@@ -150,6 +211,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         if(nivel.getDinero()>=Facultad.INGENIERIA.getPrecio()) {
                            nivel.quitarDinero(Facultad.INGENIERIA.getPrecio());
                            nivel.crearEdificio(indice, Facultad.INGENIERIA);
+                           progresoEdificio[indice] = 1;
+                           limpiarBotones();
                         }
                         break; 
                     case 2: //medicina
@@ -162,12 +225,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         break;
             }
                 break;
+            case 1: //Para Especialidad
+                
+                break;
             default:
                 break;
         }
     }
     public void cambiarLabelSprite(String url) {
         LabelSprite.setIcon(new ImageIcon(getClass().getResource(url)));
+        LabelSprite.setPreferredSize(new Dimension(0,0));
+        LabelSprite.revalidate();
+        LabelSprite.repaint();
+    }
+    public void cambiarLabelSprite(ImageIcon imagen) {
+        LabelSprite.setIcon(imagen);
         LabelSprite.setPreferredSize(new Dimension(0,0));
         LabelSprite.revalidate();
         LabelSprite.repaint();
@@ -447,8 +519,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         BotonInterior1.setDoubleBuffered(true);
         BotonInterior1.setFocusCycleRoot(true);
         BotonInterior1.setPreferredSize(new java.awt.Dimension(0, 0));
-        BotonInterior1.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteObra.png"))); // NOI18N
-        BotonInterior1.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteObra.png"))); // NOI18N
         BotonInterior1.addActionListener(this::BotonInterior1ActionPerformed);
         LineaInterior1.add(BotonInterior1);
 
