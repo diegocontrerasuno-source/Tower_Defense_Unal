@@ -15,36 +15,41 @@ public abstract class Defensor {
     protected int vidaMax;
     protected int vida;
     protected int ataque;
-    protected int nivelDefensa = 1;
-    protected int[] slot; 
+    protected int nivelDefensa = 0;
+    protected int slot; 
+    protected int[] costosNivel;
     protected Facultad facultad;
-    protected String especialidad = "no";
+    protected String nombre;
     ImageIcon sprites[] = {
     new ImageIcon(getClass().getResource("/Sprites/Defensas/Default/DefensaDefaultQuieto.png")), //Quieto
-    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/DefensaDefaultDefender1.png")), //Defender1   
-    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/DefensaDefaultDefender2.png")), //Defender2
+    new ImageIcon(getClass().getResource("/Sprites/Defensas/Default/DefensaDefaultDefender1.png")), //Defender1   
+    new ImageIcon(getClass().getResource("/Sprites/Defensas/Default/DefensaDefaultDefender2.png")), //Defender2
     };
     
     //Constructor
 
-    public Defensor(int vidaMax, int vida, int ataque, int[] slot, Facultad facultad) {
+    public Defensor(String nombre, int vidaMax, int vida, int ataque,int[] costosNivel, int slot, Facultad facultad) {
         this.vidaMax = vidaMax;
         this.vida = vida;
         this.ataque = ataque;
         this.slot = slot;
         this.facultad = facultad;
+        this.nombre = nombre;
+        this.costosNivel = costosNivel;
     }
     //constructor para el aspiraten basicamente
-    public Defensor(int vidaMax, int vida, int ataque, int[] slot) {
+    public Defensor(String nombre,int vidaMax, int vida, int ataque,int[] costosNivel, int slot) {
         this.vidaMax = vidaMax;
         this.vida = vida;
         this.ataque = ataque;
         this.slot = slot;
+        this.nombre = nombre;
+        this.costosNivel = costosNivel;
     }
     //Metodos
     public void defender() {
     }
-    public abstract void mejorar();
+    public abstract Defensor crearDefensa(int slot);
     public abstract void metodosExtra();
     
     //Getters y Setters
@@ -73,11 +78,11 @@ public abstract class Defensor {
         this.ataque = ataque;
     }
     
-    public int[] getSlot() {
+    public int getSlot() {
         return slot;
     }
 
-    public void setSlot(int[] slot) {
+    public void setSlot(int slot) {
         this.slot = slot;
     }
 
@@ -97,20 +102,28 @@ public abstract class Defensor {
         this.nivelDefensa = nivelDefensa;
     }
 
-    public String getEspecialidad() {
-        return especialidad;
-    }
-
-    public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
-    }
-
     public ImageIcon[] getSprites() {
         return sprites;
     }
 
     public void setSprites(ImageIcon[] sprites) {
         this.sprites = sprites;
+    }
+
+    public int[] getCostosNivel() {
+        return costosNivel;
+    }
+
+    public void setCostosNivel(int[] costosNivel) {
+        this.costosNivel = costosNivel;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
     
     

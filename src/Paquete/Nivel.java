@@ -23,6 +23,7 @@ public class Nivel {
     private Linea[] lineas;
     private ListaEnemigos[] poolEnemigos;
     private Edificio[] edificios = new Edificio[10];
+    private Defensor[] defensas = new Defensor[15];
     private Random random = new Random();
     private boolean finSpawn = false;
     private boolean finNivel = false;
@@ -146,6 +147,9 @@ public class Nivel {
                 break;
         }
     }
+    public void crearDefensa(int indice,Defensor defensa) {
+        defensas[indice] = defensa;
+    }
     //Getters y setters
     public int getVidaPuerta() {
         return vidaPuerta;
@@ -186,6 +190,14 @@ public class Nivel {
 
     public Edificio getEdificio(int indice) {
         return edificios[indice];
+    }
+
+    public Defensor[] getDefensas() {
+        return defensas;
+    }
+
+    public void setDefensas(Defensor[] defensas) {
+        this.defensas = defensas;
     }
     
 }
