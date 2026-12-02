@@ -68,7 +68,7 @@ public class Linea {
             e.ciclarSprite();
         }
     }
-    public void ataqueDefensor() {
+    public void ataqueDefensor(int ataque) {
         //COMPLETAMENTE PARA TESTEAR SE CAMBIA SI O SI
         double pos = 0;
         for(Enemigo e:enemigos) {
@@ -80,8 +80,9 @@ public class Linea {
         }
         for(Enemigo e:enemigos) {
             if (e.getPosX()==pos) {
-                if(e.perderVida(20)) {
+                if(e.perderVida(ataque)) {
                     eliminarEnemigo(e.getId());
+                    ventana.borrarEnemigo(e.getId());
                 }
             }
         }

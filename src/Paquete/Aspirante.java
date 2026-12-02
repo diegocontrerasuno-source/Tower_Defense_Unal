@@ -11,7 +11,7 @@ package Paquete;
 public class Aspirante extends Defensor{
 
     public Aspirante(int slot) {
-        super("Aspirante",50, 50, 10, new int[]{250},slot);
+        super("Aspirante",50, 50, 10,3,new int[]{250},slot);
     }
  
     @Override

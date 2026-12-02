@@ -114,6 +114,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                }
            }
     }
+    public void borrarEnemigo(int id) {
+       for (JLabel e:enemigos) {
+           if (e.getName().equals(""+id)) {
+               e.getParent().remove(e);
+               }
+           }
+    }
     public void spriteEnemigo(int id, ImageIcon[] sprites,int spriteNuevo) {
        for (JLabel e:enemigos) {
            if (e.getName().equals(""+id)) {
@@ -137,6 +144,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 botonEdificioPresionado(caso,numeroBoton,indice);
             });
             PanelDentroScroll.add(boton);
+        }
+        if (progresoEdificio[indice]!=0) {
+            JButton borrar = new JButton();
+            borrar.addActionListener(e -> {
+                System.out.println("boton: borrar");
+                borrarEdificio(indice,caso);
+            });
+            borrar.setPreferredSize(new java.awt.Dimension(0, 50));
+            borrar.setText("Eliminar");
+            borrar.setBackground(Color.red);
+            PanelDentroScroll.add(borrar);
         }
         PanelDentroScroll.revalidate();
         PanelDentroScroll.repaint();
@@ -200,10 +218,30 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
                 break;
             case 1: //Para Especialidad
+                if(nivel.getDinero()>=nivel.getEdificio(indice).getPreciosEspecialidades()[boton-1]) {
+                           nivel.quitarDinero(nivel.getEdificio(indice).getPreciosEspecialidades()[boton-1]);
+                           progresoEdificio[indice] = 2;
+                           ListaDefensas[] nuevasDefensas = nivel.getEdificio(indice).defensasPorEspecialidad(boton-1);
+                           for(int i=0;i<nivel.getEdificio(indice).numeroPorEspecialidad(boton-1);i++) {
+                               if(!(defensasDisponibles.contains(nuevasDefensas[i]))){
+                                   defensasDisponibles.add(nuevasDefensas[i]);
+                               }
+                           }           
+                 limpiarBotones();
+                }
+                
                 
                 break;
             default:
                 break;
+        }
+    }
+    public void borrarEdificio(int indice,int caso) {
+        if(caso==1) {
+            nivel.borrarEdificio(indice);
+            progresoEdificio[indice] = 0;
+            cambiarSpriteEdificio(indice,new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png")));
+            limpiarBotones();
         }
     }
     public void cargarBotonesDefensas(int caso, int numeroBotones, int indice,String[] textos) {
@@ -242,8 +280,60 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 nivel.quitarDinero(defensasDisponibles.get(boton-1).getClaseDefensor().getCostosNivel()[0]);
                 Defensor d = defensasDisponibles.get(boton-1).getClaseDefensor().crearDefensa(indice);
                 nivel.crearDefensa(indice,d);
+                cambiarSpriteDefensa(indice,d.getSprites(0));
                 limpiarBotones();
             }
+        }
+    }
+    public void cambiarSpriteDefensa(int indice, ImageIcon _imagen) {
+        Image cambiada = _imagen.getImage().getScaledInstance(SlotDefensa1.getWidth(), SlotDefensa1.getHeight(), Image.SCALE_DEFAULT);
+        ImageIcon imagen = new ImageIcon(cambiada);
+        switch(indice) {
+            case 0:
+                SlotDefensa1.setIcon(imagen);
+                break;
+            case 1:
+                SlotDefensa2.setIcon(imagen);
+                break;
+            case 2:
+                SlotDefensa3.setIcon(imagen);
+                break;
+            case 3:
+                SlotDefensa4.setIcon(imagen);
+                break;
+            case 4:
+                SlotDefensa5.setIcon(imagen);
+                break;
+            case 5:
+                SlotDefensa6.setIcon(imagen);
+                break;
+            case 6:
+                SlotDefensa7.setIcon(imagen);
+                break;
+            case 7:
+                SlotDefensa8.setIcon(imagen);
+                break;
+            case 8:
+                SlotDefensa9.setIcon(imagen);
+                break;
+            case 9:
+                SlotDefensa10.setIcon(imagen);
+                break;
+            case 10:
+                SlotDefensa11.setIcon(imagen);
+                break;
+            case 11:
+                SlotDefensa12.setIcon(imagen);
+                break;
+            case 12:
+                SlotDefensa13.setIcon(imagen);
+                break;
+            case 13:
+                SlotDefensa14.setIcon(imagen);
+                break;
+            case 14:
+                SlotDefensa15.setIcon(imagen);
+                break;
         }
     }
     public void cambiarLabelSprite(String url) {
@@ -376,11 +466,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Puerta.setLayout(PuertaLayout);
         PuertaLayout.setHorizontalGroup(
             PuertaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 50, Short.MAX_VALUE)
         );
         PuertaLayout.setVerticalGroup(
             PuertaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 712, Short.MAX_VALUE)
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -438,6 +528,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotLinea2.setLayout(null);
 
         SlotDefensa4.setBorder(null);
+        SlotDefensa4.setBorderPainted(false);
+        SlotDefensa4.setContentAreaFilled(false);
         SlotDefensa4.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa4.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa4.addActionListener(this::SlotDefensa4ActionPerformed);
@@ -445,6 +537,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa4.setBounds(0, 0, 123, 123);
 
         SlotDefensa5.setBorder(null);
+        SlotDefensa5.setBorderPainted(false);
+        SlotDefensa5.setContentAreaFilled(false);
         SlotDefensa5.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa5.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa5.addActionListener(this::SlotDefensa5ActionPerformed);
@@ -452,6 +546,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa5.setBounds(120, 0, 123, 123);
 
         SlotDefensa6.setBorder(null);
+        SlotDefensa6.setBorderPainted(false);
+        SlotDefensa6.setContentAreaFilled(false);
         SlotDefensa6.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa6.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa6.addActionListener(this::SlotDefensa6ActionPerformed);
@@ -473,6 +569,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotLinea3.setLayout(null);
 
         SlotDefensa7.setBorder(null);
+        SlotDefensa7.setBorderPainted(false);
+        SlotDefensa7.setContentAreaFilled(false);
         SlotDefensa7.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa7.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa7.addActionListener(this::SlotDefensa7ActionPerformed);
@@ -480,6 +578,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa7.setBounds(0, 0, 123, 123);
 
         SlotDefensa8.setBorder(null);
+        SlotDefensa8.setBorderPainted(false);
+        SlotDefensa8.setContentAreaFilled(false);
         SlotDefensa8.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa8.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa8.addActionListener(this::SlotDefensa8ActionPerformed);
@@ -487,6 +587,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa8.setBounds(120, 0, 123, 123);
 
         SlotDefensa9.setBorder(null);
+        SlotDefensa9.setBorderPainted(false);
+        SlotDefensa9.setContentAreaFilled(false);
         SlotDefensa9.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa9.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa9.addActionListener(this::SlotDefensa9ActionPerformed);
@@ -507,6 +609,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotLinea4.setLayout(null);
 
         SlotDefensa10.setBorder(null);
+        SlotDefensa10.setBorderPainted(false);
+        SlotDefensa10.setContentAreaFilled(false);
         SlotDefensa10.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa10.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa10.addActionListener(this::SlotDefensa10ActionPerformed);
@@ -514,6 +618,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa10.setBounds(0, 0, 123, 123);
 
         SlotDefensa11.setBorder(null);
+        SlotDefensa11.setBorderPainted(false);
+        SlotDefensa11.setContentAreaFilled(false);
         SlotDefensa11.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa11.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa11.addActionListener(this::SlotDefensa11ActionPerformed);
@@ -521,6 +627,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa11.setBounds(120, 0, 123, 123);
 
         SlotDefensa12.setBorder(null);
+        SlotDefensa12.setBorderPainted(false);
+        SlotDefensa12.setContentAreaFilled(false);
         SlotDefensa12.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa12.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa12.addActionListener(this::SlotDefensa12ActionPerformed);
@@ -541,6 +649,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotLinea5.setLayout(null);
 
         SlotDefensa13.setBorder(null);
+        SlotDefensa13.setBorderPainted(false);
+        SlotDefensa13.setContentAreaFilled(false);
         SlotDefensa13.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa13.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa13.addActionListener(this::SlotDefensa13ActionPerformed);
@@ -548,6 +658,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa13.setBounds(0, 0, 123, 123);
 
         SlotDefensa14.setBorder(null);
+        SlotDefensa14.setBorderPainted(false);
+        SlotDefensa14.setContentAreaFilled(false);
         SlotDefensa14.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa14.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa14.addActionListener(this::SlotDefensa14ActionPerformed);
@@ -555,6 +667,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         SlotDefensa14.setBounds(120, 0, 123, 123);
 
         SlotDefensa15.setBorder(null);
+        SlotDefensa15.setBorderPainted(false);
+        SlotDefensa15.setContentAreaFilled(false);
         SlotDefensa15.setMinimumSize(new java.awt.Dimension(123, 123));
         SlotDefensa15.setPreferredSize(new java.awt.Dimension(123, 123));
         SlotDefensa15.addActionListener(this::SlotDefensa15ActionPerformed);
@@ -660,6 +774,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         BotonInterior1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
         BotonInterior1.setBorder(null);
+        BotonInterior1.setBorderPainted(false);
         BotonInterior1.setContentAreaFilled(false);
         BotonInterior1.setDoubleBuffered(true);
         BotonInterior1.setFocusCycleRoot(true);
@@ -667,6 +782,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         BotonInterior1.addActionListener(this::BotonInterior1ActionPerformed);
         LineaInterior1.add(BotonInterior1);
 
+        BotonInterior2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior2.setBorderPainted(false);
+        BotonInterior2.setContentAreaFilled(false);
         BotonInterior2.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior2.addActionListener(this::BotonInterior2ActionPerformed);
         LineaInterior1.add(BotonInterior2);
@@ -682,10 +800,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LineaInterior2.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior2.setLayout(new java.awt.GridLayout(0, 2));
 
+        BotonInterior3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior3.setBorderPainted(false);
+        BotonInterior3.setContentAreaFilled(false);
         BotonInterior3.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior3.addActionListener(this::BotonInterior3ActionPerformed);
         LineaInterior2.add(BotonInterior3);
 
+        BotonInterior4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior4.setBorderPainted(false);
+        BotonInterior4.setContentAreaFilled(false);
         BotonInterior4.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior4.addActionListener(this::BotonInterior4ActionPerformed);
         LineaInterior2.add(BotonInterior4);
@@ -700,10 +824,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LineaInterior3.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior3.setLayout(new java.awt.GridLayout(0, 2));
 
+        BotonInterior5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior5.setBorderPainted(false);
+        BotonInterior5.setContentAreaFilled(false);
         BotonInterior5.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior5.addActionListener(this::BotonInterior5ActionPerformed);
         LineaInterior3.add(BotonInterior5);
 
+        BotonInterior6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior6.setBorderPainted(false);
+        BotonInterior6.setContentAreaFilled(false);
         BotonInterior6.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior6.addActionListener(this::BotonInterior6ActionPerformed);
         LineaInterior3.add(BotonInterior6);
@@ -718,10 +848,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LineaInterior4.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior4.setLayout(new java.awt.GridLayout(0, 2));
 
+        BotonInterior7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior7.setBorderPainted(false);
+        BotonInterior7.setContentAreaFilled(false);
         BotonInterior7.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior7.addActionListener(this::BotonInterior7ActionPerformed);
         LineaInterior4.add(BotonInterior7);
 
+        BotonInterior8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior8.setBorderPainted(false);
+        BotonInterior8.setContentAreaFilled(false);
         BotonInterior8.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior8.addActionListener(this::BotonInterior8ActionPerformed);
         LineaInterior4.add(BotonInterior8);
@@ -736,10 +872,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LineaInterior5.setBackground(new java.awt.Color(0, 204, 51));
         LineaInterior5.setLayout(new java.awt.GridLayout(0, 2));
 
+        BotonInterior9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior9.setBorderPainted(false);
+        BotonInterior9.setContentAreaFilled(false);
         BotonInterior9.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior9.addActionListener(this::BotonInterior9ActionPerformed);
         LineaInterior5.add(BotonInterior9);
 
+        BotonInterior10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png"))); // NOI18N
+        BotonInterior10.setBorderPainted(false);
+        BotonInterior10.setContentAreaFilled(false);
         BotonInterior10.setPreferredSize(new java.awt.Dimension(0, 0));
         BotonInterior10.addActionListener(this::BotonInterior10ActionPerformed);
         LineaInterior5.add(BotonInterior10);
@@ -765,39 +907,39 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonInterior1ActionPerformed
 
     private void BotonInterior3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior3ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(2);
     }//GEN-LAST:event_BotonInterior3ActionPerformed
 
     private void BotonInterior4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior4ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(3);
     }//GEN-LAST:event_BotonInterior4ActionPerformed
 
     private void BotonInterior5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior5ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(4);
     }//GEN-LAST:event_BotonInterior5ActionPerformed
 
     private void BotonInterior6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior6ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(5);
     }//GEN-LAST:event_BotonInterior6ActionPerformed
 
     private void BotonInterior7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior7ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(6);
     }//GEN-LAST:event_BotonInterior7ActionPerformed
 
     private void BotonInterior8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior8ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(7);
     }//GEN-LAST:event_BotonInterior8ActionPerformed
 
     private void BotonInterior9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior9ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(8);
     }//GEN-LAST:event_BotonInterior9ActionPerformed
 
     private void BotonInterior10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior10ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(9);
     }//GEN-LAST:event_BotonInterior10ActionPerformed
 
     private void BotonInterior2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior2ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonEdificio(1);
     }//GEN-LAST:event_BotonInterior2ActionPerformed
 
     private void SlotDefensa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa1ActionPerformed
@@ -813,51 +955,51 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_SlotDefensa3ActionPerformed
 
     private void SlotDefensa4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa4ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(3);
     }//GEN-LAST:event_SlotDefensa4ActionPerformed
 
     private void SlotDefensa5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa5ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(4);
     }//GEN-LAST:event_SlotDefensa5ActionPerformed
 
     private void SlotDefensa6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa6ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(5);
     }//GEN-LAST:event_SlotDefensa6ActionPerformed
 
     private void SlotDefensa7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa7ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(6);
     }//GEN-LAST:event_SlotDefensa7ActionPerformed
 
     private void SlotDefensa8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa8ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(7);
     }//GEN-LAST:event_SlotDefensa8ActionPerformed
 
     private void SlotDefensa9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa9ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(8);
     }//GEN-LAST:event_SlotDefensa9ActionPerformed
 
     private void SlotDefensa10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa10ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(9);
     }//GEN-LAST:event_SlotDefensa10ActionPerformed
 
     private void SlotDefensa11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa11ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(10);
     }//GEN-LAST:event_SlotDefensa11ActionPerformed
 
     private void SlotDefensa12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa12ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(11);
     }//GEN-LAST:event_SlotDefensa12ActionPerformed
 
     private void SlotDefensa13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa13ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(12);
     }//GEN-LAST:event_SlotDefensa13ActionPerformed
 
     private void SlotDefensa14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa14ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(13);
     }//GEN-LAST:event_SlotDefensa14ActionPerformed
 
     private void SlotDefensa15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa15ActionPerformed
-        // TODO add your handling code here:
+        decidirQueHaceBotonDefensa(14);
     }//GEN-LAST:event_SlotDefensa15ActionPerformed
 
     /**

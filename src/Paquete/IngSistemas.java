@@ -11,7 +11,7 @@ package Paquete;
 public class IngSistemas extends Defensor{
 
     public IngSistemas(int slot) {
-        super("Ingeniero de Sistemas", 50, 50, 40,new int[]{600,2000,5000} ,slot, Facultad.INGENIERIA);
+        super("Ingeniero de Sistemas", 50, 50, 40,3,new int[]{600,2000,5000} ,slot, Facultad.INGENIERIA);
     }
 
     @Override

@@ -25,7 +25,8 @@ public abstract class Edificio {
         this.especialidades = especialidades;
         this.preciosEspecialidades = preciosEspecialidades;
     }
-
+    public abstract ListaDefensas[] defensasPorEspecialidad(int indice);
+    public abstract int numeroPorEspecialidad(int indice);
     public int getNumeroSlot() {
         return numeroSlot;
     }

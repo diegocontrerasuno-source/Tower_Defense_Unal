@@ -20,6 +20,7 @@ public class Nivel {
     private int totalSpawns;
     private int numeroSpawns;
     private int dinero = 100000;
+    private int bufferDefensas = 1;
     private Linea[] lineas;
     private ListaEnemigos[] poolEnemigos;
     private Edificio[] edificios = new Edificio[10];
@@ -128,6 +129,23 @@ public class Nivel {
             } 
         };
         ingresos.schedule(darDinero, 4000, 4000);
+        
+        Timer ataqueDefensas = new Timer();
+        TimerTask defender = new TimerTask() {
+            @Override
+            public void run() {
+                if(bufferDefensas==21) {
+                    bufferDefensas = 1;
+                }
+                for(Defensor d:defensas) {
+                    if(d != null) {
+                        d.defender(bufferDefensas);
+                    } 
+                }
+                bufferDefensas++;
+            }
+        };
+        ataqueDefensas.schedule(defender, 0, 1000);
     }
     
     private void spawn() {
@@ -146,6 +164,9 @@ public class Nivel {
             default:
                 break;
         }
+    }
+    public void borrarEdificio(int indice) {
+        edificios[indice] = null; 
     }
     public void crearDefensa(int indice,Defensor defensa) {
         defensas[indice] = defensa;
@@ -185,7 +206,7 @@ public class Nivel {
     
     public void quitarDinero(int dinero) {
         this.dinero = this.dinero-dinero;
-        ventana.cambiarLabelDinero(dinero);
+        ventana.cambiarLabelDinero(this.dinero);
     }
 
     public Edificio getEdificio(int indice) {

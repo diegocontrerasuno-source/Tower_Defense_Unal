@@ -11,7 +11,7 @@ package Paquete;
 public class IngIndustrial extends Defensor{
 
     public IngIndustrial(int slot) {
-        super("Ingeniero Industrial", 50, 50, 20, new int[]{300,1000,2000}, slot, Facultad.INGENIERIA);
+        super("Ingeniero Industrial", 50, 50, 20,3,new int[]{300,1000,2000}, slot, Facultad.INGENIERIA);
     }
 
     @Override

@@ -17,5 +17,25 @@ public class Ingenieria extends Edificio{
             "civil y agricola","quimica y ambiental"},new int[]{1000,2500,3000,2000,1500});
     }
     //Metodos
+    @Override
+    public ListaDefensas[] defensasPorEspecialidad(int indice) {
+        switch(indice){
+            case 0: 
+                ListaDefensas[] d = {ListaDefensas.INGINDUSTRIAL,ListaDefensas.INGSISTEMAS};
+                return d;
+            default:
+                return null;
+        }
+    }
+
+    @Override
+    public int numeroPorEspecialidad(int indice) {
+        switch(indice){
+            case 0:
+                return 2;
+            default:
+                return 0;
+        }
+    }
     
 }

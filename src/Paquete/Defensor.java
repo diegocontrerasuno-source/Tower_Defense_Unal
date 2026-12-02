@@ -16,7 +16,8 @@ public abstract class Defensor {
     protected int vida;
     protected int ataque;
     protected int nivelDefensa = 0;
-    protected int slot; 
+    protected int slot;
+    protected int segundosAtaque; //Segundos que tarda en atacar de 1 al 20
     protected int[] costosNivel;
     protected Facultad facultad;
     protected String nombre;
@@ -28,7 +29,7 @@ public abstract class Defensor {
     
     //Constructor
 
-    public Defensor(String nombre, int vidaMax, int vida, int ataque,int[] costosNivel, int slot, Facultad facultad) {
+    public Defensor(String nombre, int vidaMax, int vida, int ataque,int segundosAtaque,int[] costosNivel, int slot, Facultad facultad) {
         this.vidaMax = vidaMax;
         this.vida = vida;
         this.ataque = ataque;
@@ -36,18 +37,24 @@ public abstract class Defensor {
         this.facultad = facultad;
         this.nombre = nombre;
         this.costosNivel = costosNivel;
+        this.segundosAtaque = segundosAtaque;
+        
     }
     //constructor para el aspiraten basicamente
-    public Defensor(String nombre,int vidaMax, int vida, int ataque,int[] costosNivel, int slot) {
+    public Defensor(String nombre,int vidaMax, int vida, int ataque,int segundosAtaque,int[] costosNivel, int slot) {
         this.vidaMax = vidaMax;
         this.vida = vida;
         this.ataque = ataque;
         this.slot = slot;
         this.nombre = nombre;
         this.costosNivel = costosNivel;
+        this.segundosAtaque = segundosAtaque;
     }
     //Metodos
-    public void defender() {
+    public void defender(int buffer) {
+        if(buffer%segundosAtaque==0) {
+            
+        }
     }
     public abstract Defensor crearDefensa(int slot);
     public abstract void metodosExtra();
@@ -105,7 +112,10 @@ public abstract class Defensor {
     public ImageIcon[] getSprites() {
         return sprites;
     }
-
+    public ImageIcon getSprites(int indice) {
+        return sprites[indice];
+    }
+    
     public void setSprites(ImageIcon[] sprites) {
         this.sprites = sprites;
     }
