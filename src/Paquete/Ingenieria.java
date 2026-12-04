@@ -4,17 +4,26 @@
  */
 package Paquete;
 
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author juand
  */
 public class Ingenieria extends Edificio{
     //Atributos
-    
     //Constructor
     public Ingenieria(int numeroSlot) {
         super(numeroSlot, Facultad.INGENIERIA, new String[]{"sistemas y industrial","electrica y electronica","mecanica y mecatronica",
             "civil y agricola","quimica y ambiental"},new int[]{1000,2500,3000,2000,1500});
+        
+        ImageIcon[] spritesAsignados = {
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png"))};
+        super.spritesEspecialidades = spritesAsignados;
     }
     //Metodos
     @Override

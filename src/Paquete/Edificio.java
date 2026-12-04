@@ -12,12 +12,13 @@ import javax.swing.ImageIcon;
  */
 public abstract class Edificio {
     //Atributos
-    private int numeroSlot;
-    private int numeroEspecialidad = -1;
-    private Facultad facultad;
-    private String[] especialidades;
-    private int[] preciosEspecialidades;
-    ImageIcon sprite = new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefault.png"));
+    protected int numeroSlot;
+    protected int numeroEspecialidad = -1;
+    protected Facultad facultad;
+    protected String[] especialidades;
+    protected int[] preciosEspecialidades;
+    protected ImageIcon sprite = new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefault.png"));
+    protected ImageIcon spritesEspecialidades[];
     
     //Constructor
     public Edificio(int numeroSlot, Facultad facultad,String[] especialidades, int[] preciosEspecialidades) {
@@ -60,6 +61,14 @@ public abstract class Edificio {
 
     public void setNumeroEspecialidad(int numeroEspecialidad) {
         this.numeroEspecialidad = numeroEspecialidad;
+    }
+
+    public ImageIcon[] getSpritesEspecialidades() {
+        return spritesEspecialidades;
+    }
+
+    public void setSpritesEspecialidades(ImageIcon[] spritesEspecialidades) {
+        this.spritesEspecialidades = spritesEspecialidades;
     }
     
 }

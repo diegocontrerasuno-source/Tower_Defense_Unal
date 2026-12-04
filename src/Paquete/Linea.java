@@ -69,7 +69,7 @@ public class Linea {
         }
     }
     public void ataqueDefensor(int ataque) {
-        double pos = 0;
+        double pos = 100000;
         if(!enemigos.isEmpty()) {
             pos= enemigos.getFirst().getPosX();
         }

@@ -34,7 +34,7 @@ public class Nivel {
     public Nivel(String nombre, int numeroLineas, int vidaPuerta, ListaEnemigos[] poolEnemigos, int totalSpawns) {
         ventana = new VentanaPrincipal(numeroLineas,this);
         ventana.setVisible(true);
-        
+        ventana.cambiarLabelDinero(dinero);
         this.totalSpawns = totalSpawns;
         this.nombre = nombre;
         this.numeroLineas = numeroLineas;
@@ -143,31 +143,46 @@ public class Nivel {
                             if(d.slot<3 && d.slot>=0) {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==1) {
+                                        if(!(l.getEnemigos().isEmpty())) {
                                         l.ataqueDefensor(d.ataque);
+                                        spritesAtaqueDefensa(d.slot);
+                                        }
                                     }
                                 }
                             }else if(d.slot<6) {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==2) {
+                                        if(!(l.getEnemigos().isEmpty())) {
                                         l.ataqueDefensor(d.ataque);
+                                        spritesAtaqueDefensa(d.slot);
+                                        }
                                     }
                                 }
                             }else if(d.slot<9) {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==3) {
+                                        if(!(l.getEnemigos().isEmpty())) {
                                         l.ataqueDefensor(d.ataque);
+                                        spritesAtaqueDefensa(d.slot);
+                                        }
                                     }
                                 }
                             }else if(d.slot<12) {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==4) {
+                                        if(!(l.getEnemigos().isEmpty())) {
                                         l.ataqueDefensor(d.ataque);
+                                        spritesAtaqueDefensa(d.slot);
+                                        }
                                     }
                                 }
                             }else if(d.slot<15) {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==5) {
+                                        if(!(l.getEnemigos().isEmpty())) {
                                         l.ataqueDefensor(d.ataque);
+                                        spritesAtaqueDefensa(d.slot);
+                                        }
                                     }
                                 }
                             }
@@ -179,7 +194,33 @@ public class Nivel {
         };
         ataqueDefensas.schedule(defender, 0, 1000);
     }
-    
+    private void spritesAtaqueDefensa(int indice) {
+        Timer tiempoAnimacion = new Timer();
+        TimerTask sprite1 = new TimerTask(){
+            @Override
+            public void run() {
+                ventana.cambiarSpriteDefensa(indice, defensas[indice].getSprites(1));
+            }
+        
+        };
+        TimerTask sprite2 = new TimerTask(){
+            @Override
+            public void run() {
+                ventana.cambiarSpriteDefensa(indice, defensas[indice].getSprites(2));
+            }
+        
+        };
+        TimerTask sprite3 = new TimerTask(){
+            @Override
+            public void run() {
+                ventana.cambiarSpriteDefensa(indice, defensas[indice].getSprites(0));
+            }
+        
+        };
+        tiempoAnimacion.schedule(sprite1, 1);
+        tiempoAnimacion.schedule(sprite2, 71);
+        tiempoAnimacion.schedule(sprite3, 121);
+    }
     private void spawn() {
         if(numeroSpawns < totalSpawns) {
             lineas[random.nextInt(numeroLineas)].spawnearEnemigos();

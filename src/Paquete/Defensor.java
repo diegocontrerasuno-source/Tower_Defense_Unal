@@ -17,7 +17,7 @@ public abstract class Defensor {
     protected int ataque;
     protected int nivelDefensa = 0;
     protected int slot;
-    protected int segundosAtaque; //Segundos que tarda en atacar de 1 al 20
+    protected int segundosAtaque; //Segundos que tarda en atacar del 1 al 20
     protected int numeroObjetivos = 1;
     protected int[] costosNivel;
     protected Facultad facultad;
@@ -54,6 +54,13 @@ public abstract class Defensor {
     //Metodos
     public boolean defender(int buffer) {
         return (buffer%segundosAtaque==0);
+    }
+    public void mejorar() {
+        ataque = ataque+ataque/2;
+        vidaMax = vidaMax+vidaMax/2;
+        vida = vida+vidaMax/2;
+        System.out.println(nombre+" en slot #"+slot+" mejorado");
+        nivelDefensa += 1;
     }
     public abstract Defensor crearDefensa(int slot);
     public abstract void metodosExtra();

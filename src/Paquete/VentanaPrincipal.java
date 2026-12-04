@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JProgressBar;
 
 /**
  *
@@ -204,6 +205,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 String[] textos3 = {"Facultad de Ingenieria: "+nivel.getEdificio(indice).getEspecialidad(nivel.getEdificio(indice).getNumeroEspecialidad()),
                 "Nivel Maximo"};
                 cargarBotonesEdificios(2,2,indice,textos3);
+                cambiarLabelSprite(nivel.getEdificio(indice).getSpritesEspecialidades()[nivel.getEdificio(indice).getNumeroEspecialidad()]);
                 break;
             default:
                 break;
@@ -236,6 +238,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                            nivel.quitarDinero(nivel.getEdificio(indice).getPreciosEspecialidades()[boton-1]);
                            progresoEdificio[indice] = 2;
                            nivel.getEdificio(indice).setNumeroEspecialidad(boton-1);
+                           cambiarSpriteEdificio(indice,nivel.getEdificio(indice).getSpritesEspecialidades()[nivel.getEdificio(indice).getNumeroEspecialidad()]);
                            ListaDefensas[] nuevasDefensas = nivel.getEdificio(indice).defensasPorEspecialidad(boton-1);
                            for(int i=0;i<nivel.getEdificio(indice).numeroPorEspecialidad(boton-1);i++) {
                                if(!(defensasDisponibles.contains(nuevasDefensas[i]))){
@@ -267,10 +270,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
             if(cont<2) {
                 ListaDefensas[] defensasQuitar = nivel.getEdificio(indice).defensasPorEspecialidad(nivel.getEdificio(indice).getNumeroEspecialidad());
+                if(defensasQuitar !=null){
                 for(int i=0;i<defensasQuitar.length;i++) {
                     if(defensasDisponibles.contains(defensasQuitar[i])){
                         defensasDisponibles.remove(defensasQuitar[i]);
                     }
+                }
                 }
             }
         }
@@ -284,6 +289,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelDentroScroll.setLayout(new GridLayout(0,1,5,5));
         PanelScroll.getVerticalScrollBar().setUnitIncrement(16);
         
+        if(caso!=0) {
+           JButton botonVida = new JButton();
+            botonVida.setPreferredSize(new java.awt.Dimension(0, 50));
+            int porcentaje = nivel.getDefensas()[indice].vida/nivel.getDefensas()[indice].vidaMax*100;
+            botonVida.setText("Vida "+nivel.getDefensas()[indice].nombre+": "+porcentaje+"%");
+            botonVida.addActionListener(e -> {
+                System.out.println("boton vida");
+                botonVida.setText("Vida "+nivel.getDefensas()[indice].nombre+": "+porcentaje+"%");
+            });
+            PanelDentroScroll.add(botonVida); 
+        }
+        
         for (int i = 1; i <= numeroBotones; i++) {
             JButton boton = new JButton("Opción " + i);
             boton.setPreferredSize(new java.awt.Dimension(0, 50));
@@ -294,6 +311,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 botonDefensaPresionado(caso,numeroBoton,indice);
             });
             PanelDentroScroll.add(boton);
+        }
+        if (caso!=0) {
+            JButton borrar = new JButton();
+            borrar.addActionListener(e -> {
+                System.out.println("boton: borrar");
+                borrarDefensa(indice);
+            });
+            borrar.setPreferredSize(new java.awt.Dimension(0, 50));
+            borrar.setText("Eliminar");
+            borrar.setBackground(Color.red);
+            PanelDentroScroll.add(borrar);
         }
         PanelDentroScroll.revalidate();
         PanelDentroScroll.repaint();
@@ -306,6 +334,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                             defensasDisponibles.get(i).getClaseDefensor().getCostosNivel()[0];
             }
             cargarBotonesDefensas(0,defensasDisponibles.size(),indice,textos);
+        }else if(nivel.getDefensas()[indice].nivelDefensa<3 && nivel.getDefensas()[indice].facultad !=null){
+            String[] textos2 = {"Mejorar: "+nivel.getDefensas()[indice].costosNivel[nivel.getDefensas()[indice].nivelDefensa]};
+            cargarBotonesDefensas(1,1,indice,textos2);
+            cambiarLabelSprite(nivel.getDefensas()[indice].getSprites(0));
+        }else{
+            String[] textos3 = {"Nivel Maximo"};
+            cargarBotonesDefensas(2,1,indice,textos3);
+            cambiarLabelSprite(nivel.getDefensas()[indice].getSprites(0));
         }
         
     }
@@ -314,15 +350,35 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             if(nivel.getDinero() >= defensasDisponibles.get(boton-1).getClaseDefensor().getCostosNivel()[0]) {
                 nivel.quitarDinero(defensasDisponibles.get(boton-1).getClaseDefensor().getCostosNivel()[0]);
                 Defensor d = defensasDisponibles.get(boton-1).getClaseDefensor().crearDefensa(indice);
+                d.nivelDefensa += 1;
                 nivel.crearDefensa(indice,d);
                 cambiarSpriteDefensa(indice,d.getSprites(0));
                 limpiarBotones();
             }
+        }else if(caso == 1){
+            if(boton == 1){
+                if(nivel.getDinero()>=nivel.getDefensas()[indice].costosNivel[nivel.getDefensas()[indice].nivelDefensa]){
+                    nivel.quitarDinero(nivel.getDefensas()[indice].costosNivel[nivel.getDefensas()[indice].nivelDefensa]);
+                    nivel.getDefensas()[indice].mejorar();
+                    limpiarBotones();
+                }    
+            }
         }
+        
+    }
+    public void borrarDefensa(int indice){
+        nivel.getDefensas()[indice]=null;
+        cambiarSpriteDefensa(indice,null);
+        limpiarBotones();
     }
     public void cambiarSpriteDefensa(int indice, ImageIcon _imagen) {
-        Image cambiada = _imagen.getImage().getScaledInstance(SlotDefensa1.getWidth(), SlotDefensa1.getHeight(), Image.SCALE_DEFAULT);
-        ImageIcon imagen = new ImageIcon(cambiada);
+        ImageIcon imagen;
+        if(_imagen !=null){
+            Image cambiada = _imagen.getImage().getScaledInstance(SlotDefensa1.getWidth(), SlotDefensa1.getHeight(), Image.SCALE_DEFAULT);
+            imagen = new ImageIcon(cambiada);
+        }else{
+            imagen = null;
+        }
         switch(indice) {
             case 0:
                 SlotDefensa1.setIcon(imagen);
