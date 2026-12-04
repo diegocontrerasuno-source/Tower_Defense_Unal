@@ -10,11 +10,11 @@ package Paquete;
  */
 public class Main {
     public static void main(String[] args) {
-        //V0.57
+        //V0.58
        
         //TEST
         ListaEnemigos[] testPool = {ListaEnemigos.ANTIDISTURBIOS,ListaEnemigos.ANTIDISTURBIOS,ListaEnemigos.ANTIDISTURBIOSESCUDO,
         ListaEnemigos.ANTIDISTURBIOS, ListaEnemigos.ANTIDISTURBIOSESCUDO, ListaEnemigos.ANTIDISTURBIOSGAS};
-        Nivel test = new Nivel("Test",5,1000,testPool,5);
+        Nivel test = new Nivel("Test",1,1000,testPool,5);
     }
 }

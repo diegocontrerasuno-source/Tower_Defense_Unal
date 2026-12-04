@@ -13,6 +13,7 @@ import javax.swing.ImageIcon;
 public abstract class Edificio {
     //Atributos
     private int numeroSlot;
+    private int numeroEspecialidad = -1;
     private Facultad facultad;
     private String[] especialidades;
     private int[] preciosEspecialidades;
@@ -38,7 +39,9 @@ public abstract class Edificio {
     public String[] getEspecialidades() {
         return especialidades;
     }
-
+    public String getEspecialidad(int indice) {
+        return especialidades[indice];
+    }
     public void setEspecialidades(String[] especialidades) {
         this.especialidades = especialidades;
     }
@@ -49,6 +52,14 @@ public abstract class Edificio {
 
     public void setPreciosEspecialidades(int[] preciosEspecialidades) {
         this.preciosEspecialidades = preciosEspecialidades;
+    }
+
+    public int getNumeroEspecialidad() {
+        return numeroEspecialidad;
+    }
+
+    public void setNumeroEspecialidad(int numeroEspecialidad) {
+        this.numeroEspecialidad = numeroEspecialidad;
     }
     
 }

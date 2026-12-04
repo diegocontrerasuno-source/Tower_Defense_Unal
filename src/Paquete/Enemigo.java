@@ -93,7 +93,6 @@ public abstract class Enemigo {
     
     public abstract void metodosExtra();
     public boolean perderVida(int dano) {
-        //TEMPORAL PARA TEST PERO PUEDE SER UNA IDEA HACERLO PARECIDO
         vida -=dano;
         return (vida<1);
     }

@@ -69,14 +69,14 @@ public class Linea {
         }
     }
     public void ataqueDefensor(int ataque) {
-        //COMPLETAMENTE PARA TESTEAR SE CAMBIA SI O SI
         double pos = 0;
+        if(!enemigos.isEmpty()) {
+            pos= enemigos.getFirst().getPosX();
+        }
         for(Enemigo e:enemigos) {
-            double posPrimero = e.posX;
-            if (e.getPosX()>posPrimero) {
-                posPrimero = e.posX;
+            if (e.getPosX()<pos) {
+                pos = e.posX;
             }
-            pos = posPrimero;
         }
         for(Enemigo e:enemigos) {
             if (e.getPosX()==pos) {
@@ -106,6 +106,14 @@ public class Linea {
 
     public void setEnemigos(List<Enemigo> enemigos) {
         this.enemigos = enemigos;
+    }
+
+    public int getNumeroIndividual() {
+        return numeroIndividual;
+    }
+
+    public void setNumeroIndividual(int numeroIndividual) {
+        this.numeroIndividual = numeroIndividual;
     }
 
     

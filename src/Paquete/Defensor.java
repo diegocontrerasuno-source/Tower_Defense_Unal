@@ -18,6 +18,7 @@ public abstract class Defensor {
     protected int nivelDefensa = 0;
     protected int slot;
     protected int segundosAtaque; //Segundos que tarda en atacar de 1 al 20
+    protected int numeroObjetivos = 1;
     protected int[] costosNivel;
     protected Facultad facultad;
     protected String nombre;
@@ -51,10 +52,8 @@ public abstract class Defensor {
         this.segundosAtaque = segundosAtaque;
     }
     //Metodos
-    public void defender(int buffer) {
-        if(buffer%segundosAtaque==0) {
-            
-        }
+    public boolean defender(int buffer) {
+        return (buffer%segundosAtaque==0);
     }
     public abstract Defensor crearDefensa(int slot);
     public abstract void metodosExtra();
@@ -134,6 +133,14 @@ public abstract class Defensor {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public int getNumeroObjetivos() {
+        return numeroObjetivos;
+    }
+
+    public void setNumeroObjetivos(int numeroObjetivos) {
+        this.numeroObjetivos = numeroObjetivos;
     }
     
     

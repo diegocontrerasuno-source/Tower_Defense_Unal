@@ -139,7 +139,39 @@ public class Nivel {
                 }
                 for(Defensor d:defensas) {
                     if(d != null) {
-                        d.defender(bufferDefensas);
+                        if(d.defender(bufferDefensas)){
+                            if(d.slot<3 && d.slot>=0) {
+                                for(Linea l:lineas) {
+                                    if(l.getNumeroIndividual()==1) {
+                                        l.ataqueDefensor(d.ataque);
+                                    }
+                                }
+                            }else if(d.slot<6) {
+                                for(Linea l:lineas) {
+                                    if(l.getNumeroIndividual()==2) {
+                                        l.ataqueDefensor(d.ataque);
+                                    }
+                                }
+                            }else if(d.slot<9) {
+                                for(Linea l:lineas) {
+                                    if(l.getNumeroIndividual()==3) {
+                                        l.ataqueDefensor(d.ataque);
+                                    }
+                                }
+                            }else if(d.slot<12) {
+                                for(Linea l:lineas) {
+                                    if(l.getNumeroIndividual()==4) {
+                                        l.ataqueDefensor(d.ataque);
+                                    }
+                                }
+                            }else if(d.slot<15) {
+                                for(Linea l:lineas) {
+                                    if(l.getNumeroIndividual()==5) {
+                                        l.ataqueDefensor(d.ataque);
+                                    }
+                                }
+                            }
+                        }
                     } 
                 }
                 bufferDefensas++;

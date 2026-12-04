@@ -117,7 +117,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public void borrarEnemigo(int id) {
        for (JLabel e:enemigos) {
            if (e.getName().equals(""+id)) {
-               e.getParent().remove(e);
+               e.setIcon(null);
+               enemigos.remove(enemigos.indexOf(e));
+               SlotLinea1.revalidate();
+               SlotLinea1.repaint();
+               SlotLinea2.revalidate();
+               SlotLinea2.repaint();
+               SlotLinea3.revalidate();
+               SlotLinea3.repaint();
+               SlotLinea4.revalidate();
+               SlotLinea4.repaint();
+               SlotLinea5.revalidate();
+               SlotLinea5.repaint();
                }
            }
     }
@@ -190,6 +201,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 break;
 
             case 2:
+                String[] textos3 = {"Facultad de Ingenieria: "+nivel.getEdificio(indice).getEspecialidad(nivel.getEdificio(indice).getNumeroEspecialidad()),
+                "Nivel Maximo"};
+                cargarBotonesEdificios(2,2,indice,textos3);
                 break;
             default:
                 break;
@@ -221,6 +235,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 if(nivel.getDinero()>=nivel.getEdificio(indice).getPreciosEspecialidades()[boton-1]) {
                            nivel.quitarDinero(nivel.getEdificio(indice).getPreciosEspecialidades()[boton-1]);
                            progresoEdificio[indice] = 2;
+                           nivel.getEdificio(indice).setNumeroEspecialidad(boton-1);
                            ListaDefensas[] nuevasDefensas = nivel.getEdificio(indice).defensasPorEspecialidad(boton-1);
                            for(int i=0;i<nivel.getEdificio(indice).numeroPorEspecialidad(boton-1);i++) {
                                if(!(defensasDisponibles.contains(nuevasDefensas[i]))){
@@ -232,17 +247,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 
                 
                 break;
+            case 2: //Para EdificioCompleto
+                //Nose poner flavour luego cuando halla tiempo xdddd q no se me olvide
             default:
                 break;
         }
     }
     public void borrarEdificio(int indice,int caso) {
-        if(caso==1) {
-            nivel.borrarEdificio(indice);
-            progresoEdificio[indice] = 0;
-            cambiarSpriteEdificio(indice,new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png")));
-            limpiarBotones();
+        if(caso==2){
+            int cont = 0;
+            for(int i=0;i<10;i++) {
+                if(nivel.getEdificio(i)!=null) {
+                if(nivel.getEdificio(i).getClass()==nivel.getEdificio(indice).getClass()) {
+                    if(nivel.getEdificio(i).getNumeroEspecialidad()==nivel.getEdificio(indice).getNumeroEspecialidad()) {
+                        cont++;
+                    }
+                }
+                }
+            }
+            if(cont<2) {
+                ListaDefensas[] defensasQuitar = nivel.getEdificio(indice).defensasPorEspecialidad(nivel.getEdificio(indice).getNumeroEspecialidad());
+                for(int i=0;i<defensasQuitar.length;i++) {
+                    if(defensasDisponibles.contains(defensasQuitar[i])){
+                        defensasDisponibles.remove(defensasQuitar[i]);
+                    }
+                }
+            }
         }
+       nivel.borrarEdificio(indice);
+       progresoEdificio[indice] = 0;
+       cambiarSpriteEdificio(indice,new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/LoteVacio.png")));
+       limpiarBotones();
     }
     public void cargarBotonesDefensas(int caso, int numeroBotones, int indice,String[] textos) {
         PanelDentroScroll.removeAll();
