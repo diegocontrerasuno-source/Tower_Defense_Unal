@@ -11,15 +11,17 @@ package Paquete;
 public class Antidisturbios extends Enemigo{
 
     public Antidisturbios(int posLinea, int posX, int id,VentanaPrincipal ventana) {
-        super(50, 50, 20, posLinea, posX, Velocidad.REGULAR, Faccion.ESMAD,id,ventana);
+        super("Unidad Antidisturbios",50, 50, 20, posLinea, posX, Velocidad.REGULAR, Faccion.ESMAD,id,ventana);
     }
 
-    @Override
-    public void atacar() {
-    }
+    
     @Override
     public void metodosExtra() {
         //No tiene
     }
-    
+
+    @Override
+    public Enemigo crearEnemigo(int posLinea, int posX, int id, VentanaPrincipal ventana) {
+       return new Antidisturbios(posLinea,posX,id,ventana); 
+    }
 }

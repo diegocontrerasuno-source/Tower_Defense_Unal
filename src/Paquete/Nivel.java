@@ -16,7 +16,7 @@ public class Nivel {
     //Atributos
     private String nombre;
     private int numeroLineas;
-    private int vidaPuerta;
+    private int vidaPuerta = 100000;
     private int totalSpawns;
     private int numeroSpawns;
     private int dinero = 100000;
@@ -130,6 +130,27 @@ public class Nivel {
         };
         ingresos.schedule(darDinero, 4000, 4000);
         
+        Timer ataqueEnemigos = new Timer();
+        TimerTask asaltar = new TimerTask() {
+            @Override
+            public void run() {
+                for(Linea l:lineas) {
+                    l.enemigosAtacar();
+                }
+            }
+        };
+        ataqueEnemigos.schedule(asaltar, 0, 2000);
+        TimerTask devolverSprite = new TimerTask() {
+            @Override
+            public void run() {
+                for(Linea l:lineas) {
+                    l.enemigosDevolverSprite();
+                }
+            }
+            
+        };
+        ataqueEnemigos.schedule(devolverSprite, 0,2020);
+        
         Timer ataqueDefensas = new Timer();
         TimerTask defender = new TimerTask() {
             @Override
@@ -144,7 +165,7 @@ public class Nivel {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==1) {
                                         if(!(l.getEnemigos().isEmpty())) {
-                                        l.ataqueDefensor(d.ataque);
+                                        l.ataqueDefensor(d.ataque,d.numeroObjetivos);
                                         spritesAtaqueDefensa(d.slot);
                                         }
                                     }
@@ -153,7 +174,7 @@ public class Nivel {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==2) {
                                         if(!(l.getEnemigos().isEmpty())) {
-                                        l.ataqueDefensor(d.ataque);
+                                        l.ataqueDefensor(d.ataque,d.numeroObjetivos);
                                         spritesAtaqueDefensa(d.slot);
                                         }
                                     }
@@ -162,7 +183,7 @@ public class Nivel {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==3) {
                                         if(!(l.getEnemigos().isEmpty())) {
-                                        l.ataqueDefensor(d.ataque);
+                                        l.ataqueDefensor(d.ataque,d.numeroObjetivos);
                                         spritesAtaqueDefensa(d.slot);
                                         }
                                     }
@@ -171,7 +192,7 @@ public class Nivel {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==4) {
                                         if(!(l.getEnemigos().isEmpty())) {
-                                        l.ataqueDefensor(d.ataque);
+                                        l.ataqueDefensor(d.ataque,d.numeroObjetivos);
                                         spritesAtaqueDefensa(d.slot);
                                         }
                                     }
@@ -180,7 +201,7 @@ public class Nivel {
                                 for(Linea l:lineas) {
                                     if(l.getNumeroIndividual()==5) {
                                         if(!(l.getEnemigos().isEmpty())) {
-                                        l.ataqueDefensor(d.ataque);
+                                        l.ataqueDefensor(d.ataque,d.numeroObjetivos);
                                         spritesAtaqueDefensa(d.slot);
                                         }
                                     }
@@ -193,6 +214,13 @@ public class Nivel {
             }
         };
         ataqueDefensas.schedule(defender, 0, 1000);
+    }
+    public void ataqueAPuerta(int dano) {
+        vidaPuerta -= dano;
+        if(vidaPuerta<0) {
+            vidaPuerta = 0;
+            // Aqui poner secuencia game over
+        }
     }
     private void spritesAtaqueDefensa(int indice) {
         Timer tiempoAnimacion = new Timer();

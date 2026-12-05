@@ -65,6 +65,11 @@ public abstract class Defensor {
     public abstract Defensor crearDefensa(int slot);
     public abstract void metodosExtra();
     
+    public boolean perderVida(int dano) {
+        vida -=dano;
+        return (vida<1);
+    }
+    
     //Getters y Setters
 
     public int getVidaMax() {

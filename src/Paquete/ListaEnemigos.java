@@ -9,5 +9,16 @@ package Paquete;
  * @author juand
  */
 public enum ListaEnemigos {
-    ANTIDISTURBIOS, ANTIDISTURBIOSGAS, ANTIDISTURBIOSESCUDO
+    //Al crear los enemigos de referencia usen -1 como valores 
+    ANTIDISTURBIOS(new Antidisturbios(-1,-1,-1,null)), ANTIDISTURBIOSGAS(new AntidisturbiosGas(-1,-1,-1,null)), 
+    ANTIDISTURBIOSESCUDO(new AntidisturbiosEscudo(-1,-1,-1,null));
+    
+    private final Enemigo enemigo;
+
+    private ListaEnemigos(Enemigo enemigo) {
+        this.enemigo = enemigo;
+    }
+    public Enemigo getClaseEnemigo() {
+        return enemigo;
+    }
 }

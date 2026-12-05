@@ -11,16 +11,17 @@ package Paquete;
 public class AntidisturbiosGas extends Enemigo{
 
     public AntidisturbiosGas(int posLinea, int posX, int id, VentanaPrincipal ventana) {
-        super(50, 50, 5, posLinea, posX, Velocidad.RAPIDO, Faccion.ESMAD,id,ventana);
+        super("Unidad Antidistubios con Gas",50, 50, 5, posLinea, posX, Velocidad.RAPIDO, Faccion.ESMAD,id,ventana);
     }
 
-    @Override
-    public void atacar() {
-        
-    }
+ 
     @Override
     public void metodosExtra() {
         
     }
     
+    @Override
+    public Enemigo crearEnemigo(int posLinea, int posX, int id, VentanaPrincipal ventana) {
+       return new AntidisturbiosGas(posLinea,posX,id,ventana); 
+    }
 }

@@ -11,6 +11,7 @@ import java.awt.Image;
  */
 public abstract class Enemigo {
     //Atributos
+    protected String nombre;
     protected int vidaMax;
     protected int vida;
     protected int ataque;
@@ -18,6 +19,8 @@ public abstract class Enemigo {
     protected double posX;
     protected int id;
     protected int spriteActual = 0;
+    protected int sobreSlotDefensa = -1;
+    protected boolean tocaMoverse = true;
     protected boolean refrescados = false;
     protected Velocidad velocidad;
     protected Faccion faccion;
@@ -26,10 +29,10 @@ public abstract class Enemigo {
     ImageIcon sprites[] = {
     new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/SpriteDefault1.png")), //moverse1
     new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/SpriteDefault2.png")), //moverse2   
-    
+    new ImageIcon(getClass().getResource("/Sprites/Enemigos/Default/SpriteDefault3.png")), //atacar
     };
     //constructor
-    public Enemigo(int vidaMax, int vida, int ataque, int posLinea, int posX, Velocidad velocidad, Faccion faccion, int id,VentanaPrincipal ventana) {    
+    public Enemigo(String nombre, int vidaMax, int vida, int ataque, int posLinea, int posX, Velocidad velocidad, Faccion faccion, int id,VentanaPrincipal ventana) {    
         this.vidaMax = vidaMax;
         this.vida = vida;
         this.ataque = ataque;
@@ -39,12 +42,48 @@ public abstract class Enemigo {
         this.faccion = faccion;
         this.id = id;
         this.ventana = ventana;
+        this.nombre = nombre;
     }
 
     //Metodos
-    public abstract void atacar();
+    public abstract Enemigo crearEnemigo(int posLinea, int posX, int id, VentanaPrincipal ventana);
+    public void atacar() {
+        if(sobreSlotDefensa != -1) {
+            if (ventana.getDefensas()[sobreSlotDefensa] != null) {
+            if(ventana.getDefensas()[sobreSlotDefensa].perderVida(ataque)) {
+                    ventana.borrarDefensa(sobreSlotDefensa);
+            }
+            spriteActual = 2;
+            ventana.spriteEnemigo(id, sprites, 2);
+            }
+        }else{
+            ventana.ataqueAPuerta(ataque);
+            spriteActual = 2;
+            ventana.spriteEnemigo(id, sprites, 2);
+        }
+    }
     public void moverse() {
-        if(posX>0) {
+        tocaMoverse = true;
+        sobreSlotDefensa = -1;
+        
+        if(posX<360){
+            if(posX>239) {
+                sobreSlotDefensa = (posLinea*3)-1;
+            }else if(posX>119) {
+                sobreSlotDefensa = (posLinea*3)-2;
+            }else if(posX>1) {
+                sobreSlotDefensa = (posLinea*3)-3;
+            }else {
+                posX = 0;
+                tocaMoverse = false;
+            }
+        }
+        if(sobreSlotDefensa != -1) {
+            if(ventana.getDefensas()[sobreSlotDefensa]!= null) {
+                tocaMoverse = false;
+            }
+        }
+        if(tocaMoverse) {      
         switch(velocidad) {
             case MUYLENTO:
                 posX-=0.3; //0.3 61s
@@ -68,14 +107,14 @@ public abstract class Enemigo {
     public void refrescarSprite() {
         if(!refrescados) {
         for(int i=0;i<sprites.length;i++) {
-            Image imagen = sprites[i].getImage().getScaledInstance(ventana.getYLineas()/2, ventana.getYLineas(),Image.SCALE_DEFAULT);
+            Image imagen = sprites[i].getImage().getScaledInstance(300, 123,Image.SCALE_DEFAULT);
             sprites[i] = new ImageIcon(imagen); 
         }
         refrescados = true;
         }
     }
     public void ciclarSprite() {
-        if(posX>0) {
+        if(posX>0 && tocaMoverse == true) {
         switch (spriteActual) {
             case 0:
                 spriteActual = 1;
@@ -161,6 +200,22 @@ public abstract class Enemigo {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getSobreSlotDefensa() {
+        return sobreSlotDefensa;
+    }
+
+    public void setSobreSlotDefensa(int sobreSlotDefensa) {
+        this.sobreSlotDefensa = sobreSlotDefensa;
+    }
+
+    public boolean isTocaMoverse() {
+        return tocaMoverse;
+    }
+
+    public void setTocaMoverse(boolean tocaMoverse) {
+        this.tocaMoverse = tocaMoverse;
     }
     
 }

@@ -20,6 +20,7 @@ public class Linea {
     private int posXLinea;
     private ListaEnemigos[] poolEnemigos;
     private Random random = new Random();
+    private List<ListaEnemigos> todosLosEnemigos = List.of(ListaEnemigos.values());
     private List<Enemigo> enemigos = new CopyOnWriteArrayList<>();
     private List<Defensor> defensas = new CopyOnWriteArrayList<>();
     private VentanaPrincipal ventana;
@@ -39,22 +40,26 @@ public class Linea {
     public void spawnearEnemigos() {
         ListaEnemigos enemigoSeleccionado = poolEnemigos[random.nextInt(poolEnemigos.length)];
         ids++;
-        switch(enemigoSeleccionado) {
-            case ANTIDISTURBIOS:
-                enemigos.add(new Antidisturbios(numeroIndividual,posXLinea,ids,ventana));
-                System.out.println("Spawn Antidisturbios, linea "+numeroIndividual);
-                ventana.crearEnemigo(numeroIndividual,ids);
-                break;
-            case ANTIDISTURBIOSESCUDO:
-                enemigos.add(new AntidisturbiosEscudo(numeroIndividual,posXLinea,ids,ventana));
-                System.out.println("Spawn Antidisturbios escudo, linea "+numeroIndividual);
-                ventana.crearEnemigo(numeroIndividual,ids);
-                break;
-            case ANTIDISTURBIOSGAS:
-                enemigos.add(new AntidisturbiosGas(numeroIndividual,posXLinea,ids,ventana));
-                System.out.println("Spawn Antidisturbios gas, linea "+numeroIndividual);
-                ventana.crearEnemigo(numeroIndividual,ids);
-                break;
+        for(ListaEnemigos l:todosLosEnemigos) {
+            if(l.getClaseEnemigo().getClass()==enemigoSeleccionado.getClaseEnemigo().getClass()) {
+                enemigos.add(l.getClaseEnemigo().crearEnemigo(numeroIndividual, posXLinea, ids, ventana));
+                System.out.println("Spawn "+l.getClaseEnemigo().nombre+", linea "+numeroIndividual);
+                ventana.crearEnemigo(numeroIndividual, ids);
+            }
+        }
+    }
+    public void enemigosAtacar() {
+        for(Enemigo e:enemigos) {
+            if(e.tocaMoverse == false) {
+                e.atacar();
+            }
+        }
+    }
+    public void enemigosDevolverSprite() {
+        for(Enemigo e:enemigos) {
+            if(e.spriteActual == 2) {
+                ventana.spriteEnemigo(e.id, e.sprites, 0);
+            }
         }
     }
     public void moverEnemigos() {
@@ -68,7 +73,7 @@ public class Linea {
             e.ciclarSprite();
         }
     }
-    public void ataqueDefensor(int ataque) {
+    public void ataqueDefensor(int ataque,int objetivos) {
         double pos = 100000;
         if(!enemigos.isEmpty()) {
             pos= enemigos.getFirst().getPosX();

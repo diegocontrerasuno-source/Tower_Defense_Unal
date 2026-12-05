@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JProgressBar;
@@ -83,11 +84,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
         
     }
-   
+    public void ataqueAPuerta(int dano){
+        nivel.ataqueAPuerta(dano);
+    }
     public void crearEnemigo(int slot, int id) {
         JLabel e = new JLabel();
-        e.setBounds(SlotLinea1.getWidth(), 0, SlotLinea1.getHeight()/2, SlotLinea1.getHeight());
+        e.setBounds(SlotLinea1.getWidth(), 0, 300, 123);
         e.setName(""+id);
+        //Descomentar abajo para poner hitbox
+        //e.setBorder(BorderFactory.createLineBorder(Color.BLUE,3));
         enemigos.add(e);
         switch(slot) {
             case 1:
@@ -224,12 +229,36 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         }
                         break; 
                     case 2: //medicina
+                        if(nivel.getDinero()>=Facultad.MEDICINA.getPrecio()) {
+                           nivel.quitarDinero(Facultad.MEDICINA.getPrecio());
+                           nivel.crearEdificio(indice, Facultad.MEDICINA);
+                           progresoEdificio[indice] = 1;
+                           limpiarBotones();
+                        }
                         break;
                     case 3: //ciencias
+                        if(nivel.getDinero()>=Facultad.CIENCIAS.getPrecio()) {
+                           nivel.quitarDinero(Facultad.CIENCIAS.getPrecio());
+                           nivel.crearEdificio(indice, Facultad.CIENCIAS);
+                           progresoEdificio[indice] = 1;
+                           limpiarBotones();
+                        }
                         break;
                     case 4: //humanas
+                        if(nivel.getDinero()>=Facultad.HUMANAS.getPrecio()) {
+                           nivel.quitarDinero(Facultad.HUMANAS.getPrecio());
+                           nivel.crearEdificio(indice, Facultad.HUMANAS);
+                           progresoEdificio[indice] = 1;
+                           limpiarBotones();
+                        }
                         break;
                     case 5: //artes
+                        if(nivel.getDinero()>=Facultad.ARTES.getPrecio()) {
+                           nivel.quitarDinero(Facultad.ARTES.getPrecio());
+                           nivel.crearEdificio(indice, Facultad.ARTES);
+                           progresoEdificio[indice] = 1;
+                           limpiarBotones();
+                        }
                         break;
             }
                 break;
@@ -334,6 +363,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                             defensasDisponibles.get(i).getClaseDefensor().getCostosNivel()[0];
             }
             cargarBotonesDefensas(0,defensasDisponibles.size(),indice,textos);
+            cambiarLabelSprite("/Sprites/Defensas/Default/jobAplication.png");
         }else if(nivel.getDefensas()[indice].nivelDefensa<3 && nivel.getDefensas()[indice].facultad !=null){
             String[] textos2 = {"Mejorar: "+nivel.getDefensas()[indice].costosNivel[nivel.getDefensas()[indice].nivelDefensa]};
             cargarBotonesDefensas(1,1,indice,textos2);
@@ -482,6 +512,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public int getYLineas() {
         return SlotLinea1.getHeight();
     }
+    public Defensor[] getDefensas() {
+        return nivel.getDefensas();
+    } 
     
     /**
      * This method is called from within the constructor to initialize the form.
