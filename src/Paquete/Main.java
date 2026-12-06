@@ -10,7 +10,7 @@ package Paquete;
  */
 public class Main {
     public static void main(String[] args) {
-        //V0.6
+        //V0.6 + prueba push daniel
        
         //TEST
         ListaEnemigos[] testPool = {ListaEnemigos.ANTIDISTURBIOS,ListaEnemigos.ANTIDISTURBIOS,ListaEnemigos.ANTIDISTURBIOSESCUDO,
