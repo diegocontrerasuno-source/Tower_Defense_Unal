@@ -11,7 +11,7 @@ package Paquete;
 public enum ListaEnemigos {
     //Al crear los enemigos de referencia usen -1 como valores 
     ANTIDISTURBIOS(new Antidisturbios(-1,-1,-1,null)), ANTIDISTURBIOSGAS(new AntidisturbiosGas(-1,-1,-1,null)), 
-    ANTIDISTURBIOSESCUDO(new AntidisturbiosEscudo(-1,-1,-1,null));
+    ANTIDISTURBIOSESCUDO(new AntidisturbiosEscudo(-1,-1,-1,null)),ANTIDISTURBIOSCARRO(new AntidisturbiosCarro(-1,-1,-1,null)),UNIMINUTERO(new Uniminutero(-1,-1,-1,null));
     
     private final Enemigo enemigo;
 

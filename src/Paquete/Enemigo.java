@@ -5,6 +5,7 @@
 package Paquete;
 import javax.swing.ImageIcon;
 import java.awt.Image;
+import java.util.List;
 /**
  *
  * @author juand
@@ -131,11 +132,17 @@ public abstract class Enemigo {
     }
     
     public abstract void metodosExtra();
-    public boolean perderVida(int dano) {
-        vida -=dano;
-        return (vida<1);
-    }
+public boolean perderVida(int dano) {
+    vida -= dano;
+    refrescarBarraVida();
+    return (vida < 1);
+}
     
+    protected void refrescarBarraVida() {
+    if (ventana != null) {
+        ventana.actualizarBarraVidaEnemigo(id, vida, vidaMax);
+    }
+}
     //getters y setters
 
     public int getVidaMax() {
@@ -151,8 +158,9 @@ public abstract class Enemigo {
     }
 
     public void setVida(int vida) {
-        this.vida = vida;
-    }
+    this.vida = vida;
+    refrescarBarraVida();
+}
 
     public int getAtaque() {
         return ataque;
@@ -217,5 +225,13 @@ public abstract class Enemigo {
     public void setTocaMoverse(boolean tocaMoverse) {
         this.tocaMoverse = tocaMoverse;
     }
+    //esto es pal uniminutero me toca ponerlo aca si algo
+    public void curar(int cantidad) {
+        if (cantidad <= 0 || vida <= 0) {
+            return;
+    }
+    vida = Math.min(vida + cantidad, vidaMax);
+    refrescarBarraVida();
+}
     
 }

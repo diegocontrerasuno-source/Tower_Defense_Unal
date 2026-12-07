@@ -73,8 +73,20 @@ public class Nivel {
     }
    
     //Metodos
-    
+    //aqui meti una forma de llamar metodos extra que no exisitia
     private void jugar() {
+        Timer extrasEnemigos = new Timer();
+        TimerTask accionExtras = new TimerTask() {
+            @Override
+            public void run() {
+                for (Linea l : lineas) {
+                    if (l != null) {
+                        l.ejecutarMetodosExtraEnemigos();
+            }
+        }
+    }
+};
+extrasEnemigos.schedule(accionExtras, 3000, 4000);
     
         Timer contadorTicksMovimiento = new Timer();
         TimerTask accionTicks = new TimerTask() {
@@ -256,6 +268,7 @@ public class Nivel {
         }
 
     }
+    
     public void crearEdificio(int indice, Facultad facultad) {
         switch(facultad) {
             case INGENIERIA: 
@@ -321,5 +334,17 @@ public class Nivel {
     public void setDefensas(Defensor[] defensas) {
         this.defensas = defensas;
     }
+
+    public java.util.List<Enemigo> getEnemigos() {
+        java.util.List<Enemigo> todos = new java.util.ArrayList<>();
+        if (this.lineas != null) {
+           for (Linea l : this.lineas) {
+                if (l != null && l.getEnemigos() != null) {
+                    todos.addAll(l.getEnemigos());
+            }
+        }
+    }
+    return todos;
+}
     
 }

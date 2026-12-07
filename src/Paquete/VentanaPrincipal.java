@@ -28,6 +28,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private int[] progresoEdificio = new int[10];
     private List<JLabel> enemigos = new CopyOnWriteArrayList<>();
     private List<ListaDefensas> defensasDisponibles = new CopyOnWriteArrayList<>();
+    private final java.util.Map<Integer, javax.swing.JProgressBar> barrasVidaEnemigos = new java.util.concurrent.ConcurrentHashMap<>();
     
     //El resto
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
@@ -93,22 +94,36 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         e.setName(""+id);
         //Descomentar abajo para poner hitbox
         //e.setBorder(BorderFactory.createLineBorder(Color.BLUE,3));
+        //la barra de vida brop -daniel
         enemigos.add(e);
+        JProgressBar barra = new JProgressBar(0, 100);
+            barra.setValue(100);
+            barra.setBounds(e.getX() + 75, 0, 150, 10);
+            barra.setForeground(new Color(220, 40, 40));
+            barra.setBackground(new Color(40, 40, 40));
+            barra.setBorderPainted(true);
+            barra.setStringPainted(false);
+                barrasVidaEnemigos.put(id, barra);
         switch(slot) {
             case 1:
                 SlotLinea1.add(e);
+                SlotLinea1.add(barra);
                 break;
             case 2:
                 SlotLinea2.add(e);
+                SlotLinea2.add(barra);
                 break;
             case 3:
                 SlotLinea3.add(e);
+                SlotLinea3.add(barra);
                 break;
             case 4:
                 SlotLinea4.add(e);
+                SlotLinea4.add(barra);
                 break;
             case 5:
                 SlotLinea5.add(e);
+                SlotLinea5.add(barra);
                 break;
         }
         PanelCentro.repaint();
@@ -117,6 +132,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
        for (JLabel e:enemigos) {
            if (e.getName().equals(""+id)) {
                e.setLocation((int)Math.round(x), e.getY());
+               JProgressBar barra = barrasVidaEnemigos.get(id);
+                if (barra != null) {
+                    barra.setLocation((int) Math.round(x) + 75, 0);
+                    }
                }
            }
     }
@@ -124,6 +143,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
        for (JLabel e:enemigos) {
            if (e.getName().equals(""+id)) {
                e.setIcon(null);
+               JProgressBar barra = barrasVidaEnemigos.remove(id);
+                    if (barra != null && barra.getParent() != null) {
+                        barra.getParent().remove(barra);
+                    }
                enemigos.remove(enemigos.indexOf(e));
                SlotLinea1.revalidate();
                SlotLinea1.repaint();
@@ -146,6 +169,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                }
            }
     }
+    public void actualizarBarraVidaEnemigo(int id, int vidaActual, int vidaMax) {
+    JProgressBar barra = barrasVidaEnemigos.get(id);
+    if (barra != null && vidaMax > 0) {
+        barra.setMaximum(vidaMax);
+        barra.setValue(Math.max(0, Math.min(vidaActual, vidaMax)));
+    }
+}
+    
     public void cargarBotonesEdificios(int caso, int numeroBotones, int indice,String[] textos) {
         PanelDentroScroll.removeAll();
         PanelDentroScroll.setLayout(new GridLayout(0,1,5,5));
@@ -515,6 +546,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public Defensor[] getDefensas() {
         return nivel.getDefensas();
     } 
+    public java.util.List<Enemigo> getEnemigos() {
+    return nivel != null ? nivel.getEnemigos() : java.util.Collections.emptyList();
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.

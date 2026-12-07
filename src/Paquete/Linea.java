@@ -55,6 +55,14 @@ public class Linea {
             }
         }
     }
+    //tmabien para ejecutar los metodos extra (esto es lo que llama el timer del nivel)
+    public void ejecutarMetodosExtraEnemigos() {
+    for (Enemigo e : enemigos) {
+        if (e != null && e.getVida() > 0) {
+            e.metodosExtra();
+        }
+    }
+}
     public void enemigosDevolverSprite() {
         for(Enemigo e:enemigos) {
             if(e.spriteActual == 2) {
