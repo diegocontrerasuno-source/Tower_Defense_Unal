@@ -26,8 +26,11 @@ public class Medicina extends Edificio {
     public ListaDefensas[] defensasPorEspecialidad(int indice) {
         switch(indice){
             case 0: 
-                ListaDefensas[] d = {ListaDefensas.MEDICO,ListaDefensas.VETERINARIO};
+                ListaDefensas[] d = {ListaDefensas.MEDICO};
                 return d;
+            case 1: 
+                ListaDefensas[] d2 = {ListaDefensas.VETERINARIO};
+                return d2;
             default:
                 return null;
         }
@@ -37,7 +40,9 @@ public class Medicina extends Edificio {
     public int numeroPorEspecialidad(int indice) {
         switch(indice){
             case 0:
-                return 2;
+                return 1;
+            case 1:
+                return 1;
             default:
                 return 0;
         }

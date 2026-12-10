@@ -59,6 +59,7 @@ public abstract class Defensor {
         ataque = ataque+ataque/2;
         vidaMax = vidaMax+vidaMax/2;
         vida = vida+vidaMax/2;
+        
         System.out.println(nombre+" en slot #"+slot+" mejorado");
         nivelDefensa += 1;
     }

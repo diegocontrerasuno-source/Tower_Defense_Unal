@@ -53,13 +53,17 @@ public class MenuPrincipal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(51, 204, 255));
         setUndecorated(true);
+        setPreferredSize(new java.awt.Dimension(0, 0));
         setResizable(false);
 
         jPanel3.setBackground(new java.awt.Color(51, 204, 255));
+        jPanel3.setMinimumSize(new java.awt.Dimension(0, 0));
+        jPanel3.setPreferredSize(new java.awt.Dimension(0, 0));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Otros/TituloFinal1.png"))); // NOI18N
+        jLabel1.setMinimumSize(new java.awt.Dimension(0, 0));
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1920, 510));
 
         jButton1.setFont(new java.awt.Font("Haettenschweiler", 0, 48)); // NOI18N
@@ -68,7 +72,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 890, 500, 100));
 
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText(".");
         jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 287, 1920, -1));
@@ -85,6 +88,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel3.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 710, 490, 110));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Sprites/Otros/TituloFinal1.2.png"))); // NOI18N
+        jLabel3.setMinimumSize(new java.awt.Dimension(0, 0));
         jLabel3.setOpaque(true);
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 1080));
 

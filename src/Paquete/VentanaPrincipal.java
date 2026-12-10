@@ -89,6 +89,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
     public void ataqueAPuerta(int dano){
         nivel.ataqueAPuerta(dano);
+        
     }
     public void crearEnemigo(int slot, int id) {
         JLabel e = new JLabel();
@@ -220,11 +221,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             case 0:
                 String[] textos = {
                     "Construir Facultad de Ingenieria - "+Facultad.INGENIERIA.getPrecio(),
-                    "Construir Facultad de Medicina - "+Facultad.MEDICINA.getPrecio(),
-                    "Construir Facultad de Ciencias - "+Facultad.CIENCIAS.getPrecio(),
-                    "Construir Facultad de Humanas - "+Facultad.HUMANAS.getPrecio(),
-                    " Construir Facultad de Artes - "+Facultad.ARTES.getPrecio()};
-                cargarBotonesEdificios(0,5,indice,textos);
+                    "Construir Facultad de Medicina - "+Facultad.MEDICINA.getPrecio()};
+                cargarBotonesEdificios(0,2,indice,textos);
                 cambiarLabelSprite("/Sprites/Edificios/Default/LoteObra.png");
                 break;
             case 1:
@@ -538,6 +536,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
     public void cambiarLabelDinero(int valor) {
         LabelDinero.setText("Dinero: "+valor);
+    }
+    public void cambiarLabelVida(int valor) {
+        LabelPlaceholder.setText("Vida Puerta: "+valor);
     }
     public int getXLineas() {
         return SlotLinea1.getWidth();
@@ -874,7 +875,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.weighty = 0.1;
         PanelSuperior.add(BotonCerrar, gridBagConstraints);
 
-        jLabel10.setText("jLabel10");
+        jLabel10.setText("           ");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -907,7 +908,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         LabelDinero.setPreferredSize(new java.awt.Dimension(0, 0));
         PanelDatos.add(LabelDinero);
 
-        LabelPlaceholder.setText("jLabel3");
         LabelPlaceholder.setPreferredSize(new java.awt.Dimension(0, 0));
         PanelDatos.add(LabelPlaceholder);
 

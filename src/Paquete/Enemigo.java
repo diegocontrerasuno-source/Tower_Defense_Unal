@@ -59,6 +59,7 @@ public abstract class Enemigo {
             }
         }else{
             ventana.ataqueAPuerta(ataque);
+            
             spriteActual = 2;
             ventana.spriteEnemigo(id, sprites, 2);
         }

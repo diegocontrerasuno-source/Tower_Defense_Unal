@@ -35,6 +35,7 @@ public class Nivel {
         ventana = new VentanaPrincipal(numeroLineas,this, _menu);
         ventana.setVisible(true);
         ventana.cambiarLabelDinero(dinero);
+        ventana.cambiarLabelVida(vidaPuerta);
         this.totalSpawns = totalSpawns;
         this.nombre = nombre;
         this.numeroLineas = numeroLineas;
@@ -231,8 +232,9 @@ extrasEnemigos.schedule(accionExtras, 3000, 4000);
         vidaPuerta -= dano;
         if(vidaPuerta<0) {
             vidaPuerta = 0;
-            // Aqui poner secuencia game over
+            ventana.dispose();
         }
+        ventana.cambiarLabelVida(vidaPuerta);
     }
     private void spritesAtaqueDefensa(int indice) {
         Timer tiempoAnimacion = new Timer();
