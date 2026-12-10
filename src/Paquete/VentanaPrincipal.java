@@ -29,6 +29,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private List<JLabel> enemigos = new CopyOnWriteArrayList<>();
     private List<ListaDefensas> defensasDisponibles = new CopyOnWriteArrayList<>();
     private final java.util.Map<Integer, javax.swing.JProgressBar> barrasVidaEnemigos = new java.util.concurrent.ConcurrentHashMap<>();
+    private static MenuPrincipal menu;
     
     //El resto
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
@@ -36,7 +37,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     /**
      * Creates new form VentanaPrincipal
      */
-    public VentanaPrincipal(int _numeroLineas, Nivel _nivel) {
+    public VentanaPrincipal(int _numeroLineas, Nivel _nivel, MenuPrincipal _menu) {
+        menu = _menu;
         numeroLineas = _numeroLineas;
         nivel = _nivel;
         initComponents();
@@ -624,11 +626,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Puerta.setLayout(PuertaLayout);
         PuertaLayout.setHorizontalGroup(
             PuertaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 50, Short.MAX_VALUE)
+            .addGap(0, 125, Short.MAX_VALUE)
         );
         PuertaLayout.setVerticalGroup(
             PuertaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 712, Short.MAX_VALUE)
+            .addGap(0, 812, Short.MAX_VALUE)
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1057,7 +1059,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BotonCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarActionPerformed
-        System.exit(0);
+        dispose();
+        menu.setVisible(true);
     }//GEN-LAST:event_BotonCerrarActionPerformed
 
     private void BotonInterior1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior1ActionPerformed
@@ -1099,10 +1102,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void BotonInterior2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonInterior2ActionPerformed
         decidirQueHaceBotonEdificio(1);
     }//GEN-LAST:event_BotonInterior2ActionPerformed
-
-    private void SlotDefensa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa1ActionPerformed
-        decidirQueHaceBotonDefensa(0);
-    }//GEN-LAST:event_SlotDefensa1ActionPerformed
 
     private void SlotDefensa2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa2ActionPerformed
         decidirQueHaceBotonDefensa(1);
@@ -1160,6 +1159,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         decidirQueHaceBotonDefensa(14);
     }//GEN-LAST:event_SlotDefensa15ActionPerformed
 
+    private void SlotDefensa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SlotDefensa1ActionPerformed
+        decidirQueHaceBotonDefensa(0);
+    }//GEN-LAST:event_SlotDefensa1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1182,7 +1185,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal(numeroLineas,nivel).setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal(numeroLineas,nivel,menu).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

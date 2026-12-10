@@ -9,5 +9,5 @@ package Paquete;
  * @author juand
  */
 public enum Faccion {
-    ESMAD, FUERZASARMADAS, URIVAL, INDIGENAS, IA
+    ESMAD, FUERZASARMADAS, URIVAL, IA
 }

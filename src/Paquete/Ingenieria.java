@@ -18,11 +18,11 @@ public class Ingenieria extends Edificio{
             "civil y agricola","quimica y ambiental"},new int[]{1000,2500,3000,2000,1500});
         
         ImageIcon[] spritesAsignados = {
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioSistemas.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectronica.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectrica.png")),
             new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png"))};
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioQuimica.png"))};
         super.spritesEspecialidades = spritesAsignados;
     }
     //Metodos

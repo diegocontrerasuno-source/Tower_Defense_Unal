@@ -31,8 +31,8 @@ public class Nivel {
     private VentanaPrincipal ventana;
     
     //Constructor
-    public Nivel(String nombre, int numeroLineas, int vidaPuerta, ListaEnemigos[] poolEnemigos, int totalSpawns) {
-        ventana = new VentanaPrincipal(numeroLineas,this);
+    public Nivel(String nombre, int numeroLineas, int vidaPuerta, ListaEnemigos[] poolEnemigos, int totalSpawns, MenuPrincipal _menu) {
+        ventana = new VentanaPrincipal(numeroLineas,this, _menu);
         ventana.setVisible(true);
         ventana.cambiarLabelDinero(dinero);
         this.totalSpawns = totalSpawns;

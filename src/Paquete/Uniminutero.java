@@ -16,10 +16,10 @@ public class Uniminutero extends Enemigo {
         super("Uniminutero",50, 50, 10, posLinea, posX, Velocidad.REGULAR, Faccion.URIVAL,id,ventana);
     
     this.sprites = new ImageIcon[]{
-            new ImageIcon(getClass().getResource("/Sprites/Enemigos/Uniminutero/Uniminutero1.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Enemigos/Uniminutero/Uniminutero2.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Enemigos/Uniminutero/UniminuteroAtacar.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Enemigos/Uniminutero/UniminuteroCurar.png"))
+            new ImageIcon(getClass().getResource("/Sprites/Enemigos/UniversidadesEnemigas/Uniminutero1.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Enemigos/UniversidadesEnemigas/Uniminutero2.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Enemigos/UniversidadesEnemigas/UniminuteroAtacar.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Enemigos/UniversidadesEnemigas/UniminuteroCurar.png"))
         };
     }
     private boolean curando = false;
