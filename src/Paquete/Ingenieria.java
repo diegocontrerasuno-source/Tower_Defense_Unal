@@ -20,8 +20,8 @@ public class Ingenieria extends Edificio{
         ImageIcon[] spritesAsignados = {
             new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioSistemas.png")),
             new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectronica.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectrica.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioCivil.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioCivil.png")),
             new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioQuimica.png"))};
         super.spritesEspecialidades = spritesAsignados;
     }
@@ -32,6 +32,15 @@ public class Ingenieria extends Edificio{
             case 0: 
                 ListaDefensas[] d = {ListaDefensas.INGINDUSTRIAL,ListaDefensas.INGSISTEMAS};
                 return d;
+            case 1:
+                ListaDefensas[] f = {ListaDefensas.INGELECTRONICO, ListaDefensas.INGELECTRICO};
+                return f;
+            case 3:
+                ListaDefensas[] i = {ListaDefensas.INGCIVIL};
+                return i;
+            case 4:
+                ListaDefensas[] j = {ListaDefensas.INGQUIMICO};
+                return j;
             default:
                 return null;
         }
@@ -42,6 +51,12 @@ public class Ingenieria extends Edificio{
         switch(indice){
             case 0:
                 return 2;
+            case 1:
+                return 2;
+            case 3:
+                return 1;
+            case 4:
+                return 1;
             default:
                 return 0;
         }

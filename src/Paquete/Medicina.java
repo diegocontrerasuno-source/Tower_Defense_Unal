@@ -12,15 +12,13 @@ import javax.swing.ImageIcon;
  */
 public class Medicina extends Edificio {
     public Medicina(int numeroSlot) {
-        super(numeroSlot, Facultad.MEDICINA, new String[]{"sistemas y industrial","electrica y electronica","mecanica y mecatronica",
-            "civil y agricola","quimica y ambiental"},new int[]{1000,2500,3000,2000,1500});
+        super(numeroSlot, Facultad.MEDICINA, new String[]{"medicina","veterinaria",},new int[]{3000,2500});
         
         ImageIcon[] spritesAsignados = {
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioSistemas.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectronica.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioElectrica.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Default/EdificioDefaultMejorado.png")),
-            new ImageIcon(getClass().getResource("/Sprites/Edificios/Ingenieria/edificioQuimica.png"))};
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Medicina/edificiomedicina.png")),
+            new ImageIcon(getClass().getResource("/Sprites/Edificios/Medicina/edificiomedicina.png"))
+        };
+            
         super.spritesEspecialidades = spritesAsignados;
     }
     //Metodos
@@ -28,7 +26,7 @@ public class Medicina extends Edificio {
     public ListaDefensas[] defensasPorEspecialidad(int indice) {
         switch(indice){
             case 0: 
-                ListaDefensas[] d = {ListaDefensas.INGINDUSTRIAL,ListaDefensas.INGSISTEMAS};
+                ListaDefensas[] d = {ListaDefensas.MEDICO,ListaDefensas.VETERINARIO};
                 return d;
             default:
                 return null;

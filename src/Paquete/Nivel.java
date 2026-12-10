@@ -275,6 +275,9 @@ extrasEnemigos.schedule(accionExtras, 3000, 4000);
                 edificios[indice] = new Ingenieria(indice);
                 ventana.cambiarSpriteEdificio(indice, edificios[indice].getSprite());
                 break;
+            case MEDICINA:
+                edificios[indice] = new Medicina(indice);
+                ventana.cambiarSpriteEdificio(indice, edificios[indice].getSprite());
             default:
                 break;
         }
